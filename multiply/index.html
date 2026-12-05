@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سرزمین ضرب — بازی ضرب برای پایهٔ سوم</title>
+<meta name="description" content="بازی داستانی فارسی برای یادگیری ضرب از دسته‌های مساوی و آرایه و شمارش پرشی تا جدول‌های ضرب و ترفندهای پیشرفته (۹، دو‌برابر، نصفِ ۱۰، شکستن عدد). ساخته‌شده برای دانش‌آموزان پایهٔ سوم دبستان.">
+<meta name="theme-color" content="#F0F8F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='18' y='18' width='64' height='64' rx='16' fill='%233FA34D'/%3E%3Cpath d='M38 38l24 24M62 38L38 62' stroke='%23fff' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ============ design tokens ============ */
+:root{
+  --bg:#F0F8F1; --card:#FFFFFF; --ink:#1F3D2B; --muted:#5E7A66; --soft:#8FA996;
+  --green:#3FA34D; --green-d:#2C7D38; --teal:#0FB5A6; --teal-d:#0A8F84;
+  --amber:#FFB703; --amber-d:#D98E00; --coral:#FF6B57; --coral-d:#D84A38;
+  --blue:#2E93C6; --pink:#F45B9C; --purple:#7C5CE6;
+  --line:rgba(31,61,43,.12);
+  --ff:'Vazirmatn','IRANSansX','IRANSans','Geeza Pro','Tahoma','Segoe UI',system-ui,sans-serif;
+  --sh:0 2px 4px rgba(30,80,45,.05),0 14px 34px rgba(30,80,45,.10);
+  --rad:24px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--ff);color:var(--ink);background:var(--bg);
+  line-height:1.8;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(820px 480px at 88% -10%, #D4F2D8 0%, rgba(212,242,216,0) 62%),
+    radial-gradient(700px 460px at 4% 0%, #D6F6F2 0%, rgba(214,246,242,0) 60%),
+    radial-gradient(760px 520px at 50% 115%, #FFF0CF 0%, rgba(255,240,207,0) 62%),
+    linear-gradient(180deg,#F4FBF5,#F0F8F1 55%,#FDF6E7);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4;
+  background-image:radial-gradient(rgba(60,120,70,.12) 1.2px, transparent 1.2px);
+  background-size:30px 30px;
+  mask-image:radial-gradient(ellipse 75% 55% at 50% 0%, #000 0%, transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse 75% 55% at 50% 0%, #000 0%, transparent 78%);
+}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:12px}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#E4F2E7;border-radius:8px}
+::-webkit-scrollbar-thumb{background:#9CCFA6;border-radius:8px;border:3px solid #E4F2E7}
+::-webkit-scrollbar-thumb:hover{background:var(--green)}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 70px}
+.screen{display:none;animation:pop .45s cubic-bezier(.2,.8,.3,1) both}
+.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+
+/* ============ top bar ============ */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  padding:10px 16px;margin:0 -16px 14px;
+  background:rgba(244,251,245,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:.95rem}
+.topbar .brand svg{width:30px;height:30px}
+.topbar .sp{flex:1}
+.iconbtn{
+  display:inline-grid;place-items:center;width:42px;height:42px;border-radius:14px;
+  border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:1.15rem;
+  box-shadow:0 2px 0 rgba(30,80,45,.08);transition:transform .15s;
+}
+.iconbtn:active{transform:scale(.92)}
+.starbox{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #FFD98A;
+  color:#8A5B00;font-weight:900;font-size:.9rem;padding:7px 14px;border-radius:999px;
+  box-shadow:0 2px 0 rgba(233,162,27,.18);
+}
+.back-landing{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(150deg,#43C463,#2E93C6);color:#fff;
+  font-weight:900;font-size:.85rem;padding:8px 15px;border-radius:999px;
+  box-shadow:0 3px 0 var(--green-d);
+  transition:transform .14s, box-shadow .14s, filter .2s;
+}
+.back-landing:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.back-landing:active{transform:translateY(2px);box-shadow:0 1px 0 var(--green-d)}
+.back-landing .bi{font-size:1.05rem;line-height:1}
+@media (max-width:600px){.back-landing .bl{display:none}.back-landing{padding:8px 11px}.topbar{gap:7px}.topbar .brand-t{display:none}.topbar .brand{padding-inline-end:0}}
+
+/* ============ generic pieces ============ */
+.panel{background:var(--card);border:1px solid rgba(255,255,255,.9);border-radius:var(--rad);box-shadow:var(--sh);padding:22px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:none;border-radius:16px;padding:13px 26px;font-size:1rem;font-weight:900;
+  background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);
+  transition:transform .12s, box-shadow .12s, filter .2s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+.btn.amber{background:var(--amber);color:#5A3B00;box-shadow:0 4px 0 var(--amber-d)}
+.btn.amber:active{box-shadow:0 1px 0 var(--amber-d)}
+.btn.teal{background:var(--teal);box-shadow:0 4px 0 var(--teal-d)}
+.btn.teal:active{box-shadow:0 1px 0 var(--teal-d)}
+.btn.ghost{background:#fff;color:var(--green-d);border:2px solid #C4E6CB;box-shadow:0 3px 0 #DCEFE0}
+.btn.ghost:active{box-shadow:0 1px 0 #DCEFE0}
+.btn.big{font-size:1.12rem;padding:16px 34px;border-radius:18px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* equations & math visuals always read left-to-right, even on an RTL page */
+.eq-line,.fact,.chain,.split-wrap,.fin-readout,.groups,.arr-pair,.halve,.array{direction:ltr}
+
+/* mascot + speech */
+.mascot-row{display:flex;align-items:flex-end;gap:12px;margin:6px 0 16px}
+.mascot{width:74px;height:74px;flex:none;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.bubble{
+  position:relative;background:#fff;border:2px solid #CDEBd4;border-radius:18px;
+  padding:12px 16px;font-weight:700;font-size:.95rem;line-height:1.9;flex:1;
+  box-shadow:0 4px 14px rgba(30,80,45,.07);
+}
+.bubble::after{
+  content:"";position:absolute;bottom:16px;inset-inline-start:-9px;width:16px;height:16px;
+  background:#fff;border-inline-start:2px solid #CDEBD4;border-bottom:2px solid #CDEBD4;
+  transform:rotate(45deg);border-radius:3px;
+}
+.bubble b{color:var(--green-d)}
+.bubble .num{font-weight:900;color:var(--teal-d)}
+
+/* progress dots */
+.dots{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#D8EDDB;transition:all .3s}
+.dots i.done{background:var(--teal)}
+.dots i.cur{background:var(--green);transform:scale(1.3);box-shadow:0 0 0 4px rgba(63,163,77,.18)}
+
+/* answer option buttons */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:18px}
+.opt{
+  border:2.5px solid #D6EEDA;background:#fff;border-radius:18px;padding:14px 10px;
+  font-size:1.5rem;font-weight:900;color:var(--ink);
+  box-shadow:0 4px 0 #E4F2E7;transition:transform .12s, border-color .2s, background .2s;
+}
+.opt:hover{border-color:var(--green);transform:translateY(-2px)}
+.opt:active{transform:translateY(2px);box-shadow:0 1px 0 #E4F2E7}
+.opt.good{border-color:var(--green);background:#EAF8E7;color:#2E7D26;animation:pulseG .5s}
+.opt.bad{border-color:var(--coral);background:#FFEBE7;color:#C2402F;animation:shake .4s}
+.opt[disabled]{pointer-events:none;opacity:.75}
+@keyframes pulseG{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* station header */
+.st-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.st-head h2{margin:0;font-size:1.35rem;font-weight:900}
+.st-head .lvl{margin-inline-start:auto;background:#E4F4E8;color:var(--green-d);font-weight:900;font-size:.82rem;padding:5px 14px;border-radius:999px}
+.hearts{display:flex;gap:3px;font-size:1.05rem}
+.hearts .off{filter:grayscale(1);opacity:.35}
+
+/* result overlay */
+.overlay{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:20px;background:rgba(20,50,32,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.overlay.on{display:grid}
+.result-card{background:#fff;border-radius:28px;padding:30px 26px;max-width:430px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(15,50,25,.35);animation:pop .4s cubic-bezier(.2,.8,.3,1) both}
+.result-card h3{margin:8px 0 4px;font-size:1.5rem;font-weight:900}
+.result-card p{color:var(--muted);font-weight:700;margin:0 0 16px}
+.bigstars{font-size:2.6rem;letter-spacing:6px;margin:6px 0}
+.bigstars .off{filter:grayscale(1);opacity:.3}
+.result-card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+#confetti{position:fixed;inset:0;z-index:90;pointer-events:none}
+
+/* ============ map screen ============ */
+.hero{text-align:center;padding:18px 0 6px}
+.hero h1{font-size:clamp(1.7rem,5.6vw,2.7rem);margin:8px 0 6px;font-weight:900;letter-spacing:-.5px}
+.hero h1 .hl{position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;inset-inline:-6px;bottom:.08em;height:.34em;z-index:-1;background:linear-gradient(90deg,#A7E6B0,#8FE8DF);border-radius:6px;opacity:.85}
+.hero .lede{color:var(--muted);font-weight:700;max-width:52ch;margin:0 auto;font-size:.98rem}
+.map{position:relative;margin-top:22px;display:grid;gap:14px}
+.station{
+  --a:var(--green);--tint:#E4F4E8;
+  display:flex;align-items:center;gap:16px;text-align:start;width:100%;
+  background:#fff;border:2px solid transparent;border-radius:22px;padding:16px 18px;
+  box-shadow:var(--sh);transition:transform .2s, border-color .2s;position:relative;overflow:hidden;
+}
+.station::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:var(--a);opacity:.85}
+.station:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a) 40%, #fff)}
+.station .emo{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:1.9rem;background:var(--tint)}
+.station .tx{flex:1;min-width:0}
+.station .tx b{display:block;font-size:1.06rem;font-weight:900}
+.station .tx small{color:var(--muted);font-weight:700;font-size:.8rem;line-height:1.7;display:block}
+.station .st-stars{flex:none;font-size:.95rem;letter-spacing:2px;white-space:nowrap}
+.station .st-stars .off{filter:grayscale(1);opacity:.3}
+.station.locked{opacity:.62}
+.station.locked .emo{filter:grayscale(.7)}
+.station .locknote{font-size:.7rem;color:var(--coral);font-weight:800}
+.map-foot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.gembar{display:flex;align-items:center;gap:8px;justify-content:center;margin:18px auto 0;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:800;font-size:.85rem;color:var(--muted);width:fit-content;max-width:100%}
+.gembar .g{font-size:1.15rem;filter:grayscale(1);opacity:.3;transition:all .4s}
+.gembar .g.lit{filter:none;opacity:1;transform:scale(1.12)}
+
+/* ============ equal groups ============ */
+.groups{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin:14px 0}
+.gbox{
+  position:relative;background:#EAF8E7;border:2.5px dashed var(--green);border-radius:16px;
+  min-width:66px;min-height:66px;padding:10px;display:flex;flex-wrap:wrap;gap:5px;
+  align-content:flex-start;justify-content:center;max-width:120px;
+}
+.gbox .dot{width:16px;height:16px;border-radius:50%;background:var(--amber);box-shadow:inset 0 -2px 0 rgba(160,110,0,.3)}
+.gbox .dot.alt{background:var(--teal);box-shadow:inset 0 -2px 0 rgba(0,120,110,.3)}
+.gbox .gcap{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);background:#fff;border:1.5px solid var(--line);border-radius:999px;font-size:.68rem;font-weight:900;padding:1px 8px;color:var(--green-d)}
+.eq-line{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px auto 0;width:fit-content;max-width:100%;background:#F4FBF5;border:2px dashed #C4E6CB;border-radius:18px;padding:12px 18px}
+.eq-line .term{text-align:center;font-weight:900;font-size:1.5rem;color:var(--green-d)}
+.eq-line .op{font-size:1.5rem;font-weight:900;color:var(--soft)}
+.eq-line .q{font-size:1.9rem;font-weight:900;color:var(--pink)}
+.eq-line .say{font-size:.82rem;font-weight:800;color:var(--muted);width:100%;text-align:center}
+
+/* ============ array ============ */
+.array{display:grid;gap:7px;justify-content:center;margin:16px auto;width:fit-content;padding:14px;background:#F4FBF5;border-radius:18px;border:2px solid #C4E6CB}
+.array i{width:26px;height:26px;border-radius:7px;background:var(--green);box-shadow:inset 0 -3px 0 rgba(0,80,25,.28), inset 0 2px 0 rgba(255,255,255,.28)}
+.array.rhl i{background:var(--amber);box-shadow:inset 0 -3px 0 rgba(160,110,0,.32)}
+.array.chighlight i{background:var(--coral)}
+.arr-lab{text-align:center;font-weight:800;font-size:.85rem;color:var(--muted);margin-top:4px}
+.arr-pair{display:flex;gap:22px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin:8px 0}
+.arr-pair .col{text-align:center}
+.arr-pair .col .cap{font-weight:900;color:var(--green-d);margin-top:6px;font-size:1rem}
+
+/* ============ number line (skip) ============ */
+.nl-wrap{margin:20px 0 6px;padding-bottom:6px}
+.nl{position:relative;height:170px;width:100%;min-width:0;direction:ltr}
+.nl .bunny{position:absolute;top:6px;font-size:2rem;transition:left .55s cubic-bezier(.34,1.4,.5,1);transform:translateX(-50%);z-index:3}
+.nl svg{position:absolute;inset:0;width:100%;height:100%}
+.nl .tickbtn{
+  position:absolute;top:calc(112px - var(--tick,30px)/2);transform:translateX(-50%);
+  width:var(--tick,30px);height:var(--tick,30px);border-radius:50%;
+  border:2px solid #C4E6CB;background:#fff;color:transparent;font-size:.62rem;font-weight:900;
+  transition:background .15s,border-color .15s;z-index:2;padding:0;
+}
+.nl .tickbtn:hover{border-color:var(--green);background:#E4F4E8}
+.nl .tickbtn.picked{background:var(--green);border-color:var(--green-d);color:#fff}
+.nl .tickbtn.good{background:var(--green);border-color:#2E7D26;color:#fff}
+.nl .tickbtn.bad{background:var(--coral);border-color:var(--coral-d);color:#fff}
+
+/* ============ fact card ============ */
+.fact{
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  background:#F4FBF5;border:2px solid #C4E6CB;border-radius:20px;padding:20px;margin:8px auto 0;width:fit-content;max-width:100%;
+}
+.fact .n{font-size:2.4rem;font-weight:900;color:var(--ink)}
+.fact .n.ans{color:var(--pink)}
+.fact .o{font-size:2rem;font-weight:900;color:var(--soft)}
+.tipcard{
+  background:linear-gradient(180deg,#FFFDF6,#FFF6DE);border:2px solid #F0D48A;border-radius:16px;
+  padding:12px 16px;margin:14px auto 0;max-width:520px;font-weight:800;font-size:.9rem;line-height:1.9;color:#7A5200;text-align:center;
+}
+.tipcard b{color:var(--amber-d)}
+.tipcard .num{color:var(--green-d);font-weight:900}
+
+/* ============ finger trick ============ */
+.hands{display:flex;gap:20px;justify-content:center;margin:14px 0;direction:ltr}
+.hand{display:flex;gap:5px}
+.finger{
+  width:26px;height:74px;border-radius:13px;background:#FFD9A8;border:2px solid #E7B98A;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-size:.8rem;font-weight:900;color:#9A6A2E;
+  transition:transform .4s cubic-bezier(.34,1.4,.5,1), background .3s;transform-origin:bottom center;
+}
+.finger.bent{background:var(--coral);border-color:var(--coral-d);color:#fff;transform:rotate(-52deg) translateY(-6px);transform-origin:bottom center}
+.finger.tens{background:#BFE9C6;border-color:var(--green)}
+.finger.ones{background:#CDE9F7;border-color:var(--blue)}
+.fin-readout{display:flex;gap:18px;justify-content:center;margin-top:12px;font-weight:900;flex-wrap:wrap}
+.fin-readout .box{background:#F4FBF5;border:2px solid #C4E6CB;border-radius:14px;padding:8px 16px;text-align:center}
+.fin-readout .box small{display:block;font-size:.72rem;color:var(--muted);font-weight:800}
+.fin-readout .box .v{font-size:1.7rem;color:var(--green-d)}
+
+/* ============ trick chain / break apart ============ */
+.chain{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.chain .step{background:#F4FBF5;border:2px solid #C4E6CB;border-radius:16px;padding:12px 16px;text-align:center;min-width:120px}
+.chain .step .big{font-size:1.7rem;font-weight:900;color:var(--green-d)}
+.chain .step small{display:block;font-size:.72rem;color:var(--muted);font-weight:800}
+.chain .arw{font-size:1.6rem;color:var(--amber-d);font-weight:900}
+.halve{display:flex;gap:24px;justify-content:center;align-items:flex-end;flex-wrap:wrap;margin:14px 0}
+.halve .bar{width:150px;border-radius:12px;overflow:hidden;border:2px solid #C4E6CB}
+.halve .bar .seg{height:26px;background:#DCEFE0;position:relative}
+.halve .bar .seg.on{background:var(--green)}
+.halve .bar .seg.half{background:var(--amber)}
+.halve .cap{text-align:center;font-weight:900;margin-top:6px;font-size:.85rem;color:var(--muted)}
+.split-wrap{display:flex;gap:22px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin:14px 0}
+.split-box{text-align:center}
+.split-box .cap{font-weight:900;color:var(--green-d);margin-top:6px}
+
+/* ============ lesson / word card ============ */
+.lesson-actions{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.hintline{text-align:center;font-size:.85rem;font-weight:800;color:var(--teal-d);min-height:1.6em;margin-top:8px}
+.wordcard{background:linear-gradient(180deg,#FFFDF6,#FFF7E4);border:2px solid #F0D48A;border-radius:20px;padding:16px 18px;margin:6px 0 4px}
+.wordcard .wc-title{font-weight:900;font-size:1rem;color:#8A5B00;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.wordcard ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.wordcard li{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;font-weight:700;line-height:1.8}
+.wordcard li .tag{flex:none;font-size:.7rem;font-weight:900;padding:3px 10px;border-radius:999px;background:#E4F4E8;color:var(--green-d);margin-top:4px;white-space:nowrap}
+.wordcard li.main{background:#EAF8E7;border:2px solid #B7E2AE;border-radius:14px;padding:10px 12px}
+.wordcard li.main .tag{background:var(--green);color:#fff}
+.wordcard li.main b{color:#2E7D26}
+.wordcard .wc-note{margin-top:12px;font-size:.8rem;font-weight:800;color:#8A5B00;background:#FFF3D6;border-radius:12px;padding:9px 12px;line-height:1.85}
+
+/* ============ certificate ============ */
+.cert{background:#fff;border-radius:26px;padding:34px 28px;text-align:center;position:relative;border:3px solid var(--amber);box-shadow:var(--sh);overflow:hidden}
+.cert::before{content:"";position:absolute;inset:10px;border:2px dashed #F0D48A;border-radius:18px;pointer-events:none}
+.cert .medal{font-size:3.2rem}
+.cert h2{font-size:1.6rem;font-weight:900;margin:6px 0}
+.cert .cname{font-size:1.9rem;font-weight:900;color:var(--green-d);margin:8px 0}
+.cert p{color:var(--muted);font-weight:700;margin:6px 0}
+.cert .cstars{font-size:1.4rem;letter-spacing:3px;margin:8px 0}
+.nameform{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.nameform input{font-family:inherit;font-size:1rem;font-weight:800;padding:12px 16px;border-radius:14px;border:2px solid #C4E6CB;background:#F4FBF5;color:var(--ink);min-width:220px;text-align:center}
+.nameform input:focus{outline:none;border-color:var(--green)}
+
+.foot{margin-top:34px;text-align:center;font-size:.78rem;color:var(--soft);font-weight:700}
+.foot a{color:var(--green-d)}
+
+@media (max-width:600px){
+  .panel{padding:16px}
+  .mascot{width:56px;height:56px}
+  .bubble{font-size:.86rem;padding:10px 12px}
+  .opt{font-size:1.3rem;padding:12px 8px}
+  .station .emo{width:50px;height:50px;font-size:1.55rem}
+  .fact .n{font-size:2rem}
+  .finger{width:22px;height:60px}
+}
+/* ============ map tools (always available) ============ */
+.tools{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:20px}
+.tool{
+  display:flex;align-items:center;gap:14px;text-align:start;width:100%;
+  background:linear-gradient(150deg,#fff,#F4FBF5);border:2px solid #C4E6CB;border-radius:20px;
+  padding:16px 18px;box-shadow:var(--sh);transition:transform .2s, border-color .2s;cursor:pointer;position:relative;overflow:hidden;
+}
+.tool:hover{transform:translateY(-3px);border-color:var(--green)}
+.tool .temo{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:#E4F4E8}
+.tool .tx{flex:1;min-width:0}
+.tool b{display:block;font-size:1.02rem;font-weight:900}
+.tool small{color:var(--muted);font-weight:700;font-size:.78rem;line-height:1.7;display:block}
+.tool .tbadge{position:absolute;top:10px;inset-inline-end:12px;font-size:.66rem;font-weight:900;color:#fff;background:var(--green);padding:2px 9px;border-radius:999px}
+.tool .tbadge.amber{background:var(--amber);color:#5A3B00}
+@media (max-width:600px){.tools{grid-template-columns:1fr}}
+
+/* ============ multiplication table ============ */
+.tt-controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center;margin:6px 0 16px}
+.tt-controls .lbl{font-weight:900;color:var(--muted);font-size:.82rem;margin-inline-end:4px}
+.tt-chip{border:2px solid #C4E6CB;background:#fff;border-radius:999px;padding:6px 13px;font-weight:900;font-size:.85rem;color:var(--ink);transition:all .15s;font-family:inherit}
+.tt-chip.on{background:var(--green);border-color:var(--green-d);color:#fff}
+.tt-chip:hover{border-color:var(--green)}
+.tt-toggle{margin-inline-start:8px}
+.ttable{display:grid;grid-template-columns:auto repeat(10,minmax(0,1fr));gap:4px;direction:ltr;margin:8px auto;max-width:100%}
+.tt-h{display:grid;place-items:center;font-weight:900;font-size:.92rem;color:var(--green-d);min-height:30px}
+.tt-h.corner{color:var(--soft)}
+.tt-h.act{background:var(--amber);color:#5A3B00;border-radius:9px}
+.tt-cell{
+  aspect-ratio:1/1;border:none;border-radius:9px;background:#EAF8E7;font-weight:900;
+  font-size:clamp(.66rem,2.3vw,1rem);color:var(--ink);display:grid;place-items:center;
+  transition:transform .12s, background .2s, box-shadow .2s, opacity .2s;padding:0;cursor:pointer;font-family:inherit;
+}
+.tt-cell:hover{transform:scale(1.14);z-index:2;box-shadow:0 4px 12px rgba(30,80,45,.22)}
+.tt-cell.diag{background:#FFE9A8}
+.tt-cell.hl{background:var(--green);color:#fff}
+.tt-cell.dim{opacity:.32}
+.tt-cell.cur{outline:3px solid var(--coral);outline-offset:1px}
+.tt-cell.q{background:#DCEFE0;color:var(--soft)}
+.tt-spot{background:linear-gradient(180deg,#FFFDF6,#FFF6DE);border:2px solid #F0D48A;border-radius:18px;padding:16px 18px;margin:14px auto 0;max-width:560px;text-align:center}
+.tt-spot .big{font-size:clamp(1.9rem,7vw,2.6rem);font-weight:900;color:var(--green-d)}
+.tt-spot .big .o{color:var(--soft)}
+.tt-spot .say{font-size:.92rem;font-weight:800;color:#7A5200;margin-top:6px}
+.tt-spot .trick{margin-top:12px;font-size:.86rem;font-weight:800;color:var(--amber-d);background:#FFF3D6;border-radius:12px;padding:9px 12px;line-height:1.85}
+.tt-strip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.tt-strip .s{background:#fff;border:2px solid #C4E6CB;border-radius:14px;padding:8px 10px;text-align:center;min-width:64px}
+.tt-strip .s .f{font-size:.78rem;font-weight:800;color:var(--muted)}
+.tt-strip .s .p{font-size:1.4rem;font-weight:900;color:var(--green-d)}
+.tt-strip .s.m{border-color:var(--amber);background:#FFF6DE}
+.tt-strip .s.m .p{color:var(--amber-d)}
+
+/* ============ leitner review ============ */
+.lt-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lt-clock{display:flex;align-items:center;gap:9px;background:linear-gradient(150deg,#fff,#F4FBF5);border:2px solid #C4E6CB;border-radius:16px;padding:8px 14px;box-shadow:var(--sh)}
+.lt-clock .clk-emo{font-size:1.25rem}
+.lt-clock .clk-val{font-size:1.5rem;font-weight:900;color:var(--green-d);letter-spacing:.5px}
+.lt-clock .clk-best{font-size:.7rem;font-weight:800;color:var(--muted)}
+.lt-phase-pill{margin-inline-start:auto;font-weight:900;font-size:.82rem;padding:8px 16px;border-radius:999px;border:2px solid transparent;transition:all .25s}
+.lt-phase-pill.calc{background:#FFF3D6;color:#8A5B00;border-color:#F0D48A}
+.lt-phase-pill.memo{background:#E4F4E8;color:var(--green-d);border-color:#A7DBB0}
+.lt-phase-pill.idle{background:#EEF2EF;color:var(--muted);border-color:var(--line)}
+.lt-seg{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#E4F2E7;border:1px solid var(--line)}
+.lt-seg-calc{background:linear-gradient(90deg,#FFC93C,#FFB703);width:0;transition:width .4s}
+.lt-seg-memo{background:linear-gradient(90deg,#43C463,#0FB5A6);flex:1;transition:none}
+.lt-seg-legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:7px 0 14px;font-size:.78rem;font-weight:800;color:var(--muted)}
+.lt-seg-legend .lg{display:inline-flex;align-items:center;gap:6px}
+.lt-seg-legend .sw{width:12px;height:12px;border-radius:4px;display:inline-block}
+.lt-seg-legend .sw.amber{background:var(--amber)}
+.lt-seg-legend .sw.green{background:var(--green)}
+.lt-seg-legend b{color:var(--ink)}
+.lt-progress{margin:4px 0 16px}
+.lt-progress-top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.lt-progress-top b{color:var(--green-d);font-size:1rem}
+.lt-bar{height:20px;background:#E4F2E7;border-radius:999px;overflow:hidden;border:1px solid var(--line);box-shadow:inset 0 2px 4px rgba(30,80,45,.08)}
+.lt-bar .fill{height:100%;background:linear-gradient(90deg,#3FA34D,#0FB5A6);width:0;transition:width .5s;position:relative}
+.lt-bar .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.4));border-radius:999px}
+.lt-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 18px}
+.lt-box{background:#fff;border:2px solid var(--line);border-radius:18px;padding:11px 6px;text-align:center;position:relative;overflow:hidden;transition:transform .2s, border-color .2s}
+.lt-box .bemo{font-size:1.5rem;line-height:1}
+.lt-box .bname{font-size:.68rem;font-weight:900;color:var(--muted);margin:2px 0}
+.lt-box .bc{font-size:1.5rem;font-weight:900;color:var(--green-d)}
+.lt-box .bbar{height:6px;background:#EAF3EC;border-radius:999px;overflow:hidden;margin-top:7px}
+.lt-box .bbar i{display:block;height:100%;border-radius:999px;transition:width .5s}
+.lt-box.lv1{border-color:#D8C7F0;background:#F7F3FF}.lt-box.lv1 .bbar i{background:#7C5CE6}.lt-box.lv1 .bc{color:#5B3FC4}
+.lt-box.lv2{border-color:#BFE3F7;background:#EAF6FD}.lt-box.lv2 .bbar i{background:#2E93C6}.lt-box.lv2 .bc{color:#2277A3}
+.lt-box.lv3{border-color:#CDE9C6;background:#EFFBEA}.lt-box.lv3 .bbar i{background:#57B84C}.lt-box.lv3 .bc{color:#3E8F35}
+.lt-box.lv4{border-color:#F0D48A;background:#FFF9E8}.lt-box.lv4 .bbar i{background:#FFB703}.lt-box.lv4 .bc{color:#B47B00}
+.lt-box.cur{transform:translateY(-4px);box-shadow:0 8px 20px rgba(30,80,45,.18)}
+.lt-card{background:linear-gradient(160deg,#FFFFFF,#F4FBF5);border:2px solid #C4E6CB;border-radius:24px;padding:22px;text-align:center;margin:8px 0;box-shadow:var(--sh);position:relative;overflow:hidden}
+.lt-card::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:linear-gradient(90deg,#3FA34D,#0FB5A6,#FFB703)}
+.lt-card .q{font-size:clamp(2.6rem,12vw,4rem);font-weight:900;color:var(--ink);direction:ltr;line-height:1.3}
+.lt-card .q .o{color:var(--soft)}
+.lt-card .qmark{color:var(--pink)}
+.lt-card-top{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:6px}
+.lt-robot{font-size:1.4rem}
+.lt-rtag{font-size:.72rem;font-weight:900;color:var(--muted);background:#EEF6EF;border-radius:999px;padding:4px 12px}
+.lt-answer{min-height:1.4em;font-weight:900;font-size:1.1rem;color:var(--green-d);margin-top:8px}
+.lt-answer .rtchip{font-size:.72rem;padding:2px 9px;border-radius:999px;margin-inline-start:6px;vertical-align:middle;background:#EEF6EF;color:var(--muted)}
+.lt-answer .rtchip.fast{background:#EAF8E7;color:#2E7D26}
+.lt-answer .rtchip.slow{background:#FFF3D6;color:#8A5B00}
+.lt-status{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:2px 0 12px;font-weight:800;font-size:.82rem;color:var(--muted)}
+.lt-status .st{display:inline-flex;align-items:center;gap:5px}
+.lt-status .box-tag{background:#E4F4E8;color:var(--green-d);border-radius:999px;padding:3px 11px;font-weight:900}
+.lt-status .bmini{font-size:1rem}
+.lt-feedback{min-height:1.7em;font-weight:900;text-align:center;margin-top:12px}
+.lt-hint{margin-top:12px;font-size:.86rem;font-weight:800;color:var(--amber-d);background:linear-gradient(180deg,#FFFDF6,#FFF3D6);border:2px solid #F0D48A;border-radius:14px;padding:11px 14px;line-height:1.85}
+.lt-done{text-align:center;padding:16px 0}
+.lt-done .big{font-size:3.6rem}
+.lt-done h3{font-size:1.5rem;font-weight:900;margin:8px 0}
+.lt-done p{color:var(--muted);font-weight:700}
+.lt-done .rec{display:inline-block;margin:6px 0;font-size:1.1rem;font-weight:900;color:var(--green-d);background:#EAF8E7;border-radius:999px;padding:6px 18px}
+.lt-done .newrec{color:#B47B00;background:#FFF3D6}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+@media print{
+  body::before,body::after,.topbar,.map-foot,.no-print,#confetti{display:none !important}
+  body{background:#fff}
+  .cert{box-shadow:none;border-width:4px}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="topbar no-print">
+    <span class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="30" width="60" height="50" rx="14" fill="#3FA34D"/><rect x="30" y="42" width="14" height="14" rx="4" fill="#fff"/><rect x="56" y="42" width="14" height="14" rx="4" fill="#fff"/><circle cx="37" cy="49" r="3.4" fill="#1F3D2B"/><circle cx="63" cy="49" r="3.4" fill="#1F3D2B"/><path d="M40 66 q10 7 20 0" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><line x1="50" y1="30" x2="50" y2="18" stroke="#FFB703" stroke-width="4"/><circle cx="50" cy="15" r="5" fill="#FFB703"/></svg>
+      <span class="brand-t">سرزمین ضرب</span>
+    </span>
+    <a class="back-landing" href="../index.html" title="بازگشت به صفحهٔ اصلی همهٔ بازی‌ها"><span class="bi" aria-hidden="true">🏘️</span><span class="bl">همهٔ بازی‌ها</span></a>
+    <span class="sp"></span>
+    <span class="starbox" title="ستاره‌های تو">⭐ <span id="totalStars" class="num">۰</span></span>
+    <button class="iconbtn" id="soundBtn" title="صدا" aria-label="روشن/خاموش کردن صدا">🔊</button>
+    <button class="iconbtn" id="homeBtn" title="نقشهٔ بازی" aria-label="بازگشت به نقشه">🗺️</button>
+  </div>
+
+  <!-- ================= MAP ================= -->
+  <section class="screen on" id="scr-map" aria-label="نقشهٔ سرزمین ضرب">
+    <header class="hero">
+      <h1>به <span class="hl">سرزمین ضرب</span> خوش آمدی!</h1>
+      <p class="lede">
+        کارخانهٔ جادویی ضرب خاموش شده! با ربات کوچولو «ضربک» همراه شو، از هر ایستگاه یک
+        گوهر بگیر، ترفندهای مخفی را یاد بگیر و کارخانه را دوباره روشن کن.
+      </p>
+    </header>
+
+    <div class="mascot-row">
+      <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="30" width="60" height="50" rx="14" fill="#3FA34D"/><rect x="30" y="42" width="14" height="14" rx="4" fill="#fff"/><rect x="56" y="42" width="14" height="14" rx="4" fill="#fff"/><circle cx="37" cy="49" r="3.4" fill="#1F3D2B"/><circle cx="63" cy="49" r="3.4" fill="#1F3D2B"/><path d="M40 66 q10 7 20 0" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><line x1="50" y1="30" x2="50" y2="18" stroke="#FFB703" stroke-width="4"/><circle cx="50" cy="15" r="5" fill="#FFB703"/><rect x="10" y="46" width="10" height="18" rx="5" fill="#2C7D38"/><rect x="80" y="46" width="10" height="18" rx="5" fill="#2C7D38"/></svg>
+      <div class="bubble" id="mapBubble">سلام! من <b>ضربک</b> هستم. اول به <b>کلاس جادویی</b> بیا تا ضرب را کشف کنیم، بعد ایستگاه‌ها را یکی‌یکی فتح کن!</div>
+    </div>
+
+    <div class="gembar" id="gembar" aria-label="گوهرهای جمع‌شده">
+      <span>گوهرهای کارخانه:</span>
+      <span class="g" data-g="lesson">📖</span><span class="g" data-g="s1">💎</span><span class="g" data-g="s2">💎</span><span class="g" data-g="s3">💎</span><span class="g" data-g="s4">💎</span><span class="g" data-g="s5">💎</span><span class="g" data-g="s6">💎</span>
+    </div>
+
+    <div class="map" id="mapList"></div>
+
+    <div class="tools" role="group" aria-label="ابزارهای ضربک">
+      <button class="tool" id="openTable">
+        <span class="temo">📊</span>
+        <span class="tx"><b>جدول ضرب جادویی</b><small>کل جدول ۱ تا ۱۰ را ببین، رنگ کن و حفظ کن</small></span>
+        <span class="tbadge amber">دیدنی</span>
+      </button>
+      <button class="tool" id="openReview">
+        <span class="temo">🎯</span>
+        <span class="tx"><b>تمرین جادویی (لایتنر)</b><small>آزمون تصادفی؛ سؤال‌های اشتباه دوباره می‌آیند تا حفظ شوی</small></span>
+        <span class="tbadge" id="revBadge">۰/۵۵</span>
+      </button>
+    </div>
+
+    <div class="map-foot">
+      <button class="btn ghost" id="resetBtn">🧹 شروع از اول</button>
+      <a class="btn ghost" href="../index.html">🏠 شهر اندازه‌گیری</a>
+    </div>
+  </section>
+
+  <!-- ================= LESSON ================= -->
+  <section class="screen" id="scr-lesson" aria-label="کلاس جادویی">
+    <div class="st-head"><h2>📖 کلاس جادویی ضربک</h2><span class="lvl" id="lessonStepLab">قدم ۱ از ۷</span></div>
+    <div class="panel">
+      <div class="mascot-row">
+        <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="30" width="60" height="50" rx="14" fill="#3FA34D"/><rect x="30" y="42" width="14" height="14" rx="4" fill="#fff"/><rect x="56" y="42" width="14" height="14" rx="4" fill="#fff"/><circle cx="37" cy="49" r="3.4" fill="#1F3D2B"/><circle cx="63" cy="49" r="3.4" fill="#1F3D2B"/><path d="M40 66 q10 7 20 0" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><line x1="50" y1="30" x2="50" y2="18" stroke="#FFB703" stroke-width="4"/><circle cx="50" cy="15" r="5" fill="#FFB703"/></svg>
+        <div class="bubble" id="lessonBubble"></div>
+      </div>
+      <div id="lessonStage"></div>
+      <div class="hintline" id="lessonHint"></div>
+      <div class="lesson-actions">
+        <button class="btn ghost" id="lessonBack">قبلی</button>
+        <button class="btn" id="lessonNext">بعدی ⬅</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATION ================= -->
+  <section class="screen" id="scr-game" aria-label="ایستگاه بازی">
+    <div class="st-head">
+      <h2 id="gTitle"></h2>
+      <span class="hearts" id="gHearts" aria-label="جان‌ها"></span>
+      <span class="lvl" id="gLvl"></span>
+    </div>
+    <div class="panel">
+      <div class="mascot-row">
+        <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="30" width="60" height="50" rx="14" fill="#3FA34D"/><rect x="30" y="42" width="14" height="14" rx="4" fill="#fff"/><rect x="56" y="42" width="14" height="14" rx="4" fill="#fff"/><circle cx="37" cy="49" r="3.4" fill="#1F3D2B"/><circle cx="63" cy="49" r="3.4" fill="#1F3D2B"/><path d="M40 66 q10 7 20 0" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><line x1="50" y1="30" x2="50" y2="18" stroke="#FFB703" stroke-width="4"/><circle cx="50" cy="15" r="5" fill="#FFB703"/></svg>
+        <div class="bubble" id="gBubble"></div>
+      </div>
+      <div id="gStage"></div>
+      <div class="hintline" id="gHint"></div>
+      <div class="dots" id="gDots"></div>
+    </div>
+  </section>
+
+  <!-- ================= EXAM ================= -->
+  <section class="screen" id="scr-exam" aria-label="آزمون قهرمانی">
+    <div class="st-head"><h2>🏆 آزمون قهرمانی کارخانه</h2><span class="lvl" id="exLvl"></span></div>
+    <div class="panel">
+      <div class="mascot-row">
+        <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="30" width="60" height="50" rx="14" fill="#3FA34D"/><rect x="30" y="42" width="14" height="14" rx="4" fill="#fff"/><rect x="56" y="42" width="14" height="14" rx="4" fill="#fff"/><circle cx="37" cy="49" r="3.4" fill="#1F3D2B"/><circle cx="63" cy="49" r="3.4" fill="#1F3D2B"/><path d="M40 66 q10 7 20 0" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><line x1="50" y1="30" x2="50" y2="18" stroke="#FFB703" stroke-width="4"/><circle cx="50" cy="15" r="5" fill="#FFB703"/></svg>
+        <div class="bubble" id="exBubble"></div>
+      </div>
+      <div id="exStage"></div>
+      <div class="hintline" id="exHint"></div>
+      <div class="dots" id="exDots"></div>
+    </div>
+  </section>
+
+  <!-- ================= MULTIPLICATION TABLE ================= -->
+  <section class="screen" id="scr-table" aria-label="جدول ضرب جادویی">
+    <div class="st-head"><h2>📊 جدول ضرب جادویی</h2><span class="lvl">۱ تا ۱۰</span></div>
+    <div class="mascot-row">
+      <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="30" width="60" height="50" rx="14" fill="#3FA34D"/><rect x="30" y="42" width="14" height="14" rx="4" fill="#fff"/><rect x="56" y="42" width="14" height="14" rx="4" fill="#fff"/><circle cx="37" cy="49" r="3.4" fill="#1F3D2B"/><circle cx="63" cy="49" r="3.4" fill="#1F3D2B"/><path d="M40 66 q10 7 20 0" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><line x1="50" y1="30" x2="50" y2="18" stroke="#FFB703" stroke-width="4"/><circle cx="50" cy="15" r="5" fill="#FFB703"/></svg>
+      <div class="bubble" id="ttBubble">روی هر خانه بزن تا آن ضرب برایت بزرگ شود و ترفندش را ببینی! 🪄 با دکمه‌های بالا یک جدول را روشن کن یا جواب‌ها را پنهان کن و خودت حدس بزن.</div>
+    </div>
+    <div class="panel">
+      <div class="tt-controls" id="ttControls"></div>
+      <div class="ttable" id="ttable"></div>
+      <div id="ttStrip"></div>
+      <div class="tt-spot" id="ttSpot"></div>
+      <div class="wordcard" style="margin-top:16px">
+        <div class="wc-title">🔎 رازهای جدول ضرب</div>
+        <ul>
+          <li class="main"><span class="tag">قرینه</span><span><b>جابه‌جایی:</b> خانه‌های دو طرفِ قطرِ مورب با هم برابرند (مثلاً ۳×۴ و ۴×۳). پس نصف جدول را یاد بگیر!</span></li>
+          <li><span class="tag">قطر</span><span><b>مربع‌ها:</b> خانه‌های موربِ زرد (۱×۱، ۲×۲، …) عددهای مربع‌اند: ۱، ۴، ۹، ۱۶، ۲۵…</span></li>
+          <li><span class="tag">۹</span><span><b>جدول ۹:</b> رقمِ دهگان یکی‌یکی بالا می‌رود و رقمِ یکان پایین می‌آید؛ جمع هر دو رقم همیشه ۹ می‌شود!</span></li>
+          <li><span class="tag">۵</span><span><b>جدول ۵:</b> جواب‌ها یکی در میان به ۰ و ۵ ختم می‌شوند (۵، ۱۰، ۱۵، ۲۰…).</span></li>
+          <li><span class="tag">۱۰</span><span><b>جدول ۱۰:</b> فقط یک صفر بگذار؛ ۷×۱۰ = ۷۰.</span></li>
+        </ul>
+        <div class="wc-note">💡 خانه‌ها را با انگشت بشمار و الگو را با صدای بلند بخوان — هرچه بیشتر ببینی، بهتر حفظ می‌شوی!</div>
+      </div>
+      <div class="map-foot">
+        <button class="btn ghost" id="ttBack">🗺️ بازگشت به نقشه</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LEITNER REVIEW ================= -->
+  <section class="screen" id="scr-review" aria-label="تمرین جادویی لایتنر">
+    <div class="st-head"><h2>🎯 تمرین جادویی ضربک</h2><span class="lvl" id="ltLvl">مرور هوشمند</span></div>
+    <div class="mascot-row">
+      <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="30" width="60" height="50" rx="14" fill="#3FA34D"/><rect x="30" y="42" width="14" height="14" rx="4" fill="#fff"/><rect x="56" y="42" width="14" height="14" rx="4" fill="#fff"/><circle cx="37" cy="49" r="3.4" fill="#1F3D2B"/><circle cx="63" cy="49" r="3.4" fill="#1F3D2B"/><path d="M40 66 q10 7 20 0" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><line x1="50" y1="30" x2="50" y2="18" stroke="#FFB703" stroke-width="4"/><circle cx="50" cy="15" r="5" fill="#FFB703"/></svg>
+      <div class="bubble" id="ltBubble">من هر ضرب را در یک «جعبه» می‌گذارم. جواب درست بدهی به جعبهٔ بعدی می‌رود و کمتر می‌بینیش؛ اشتباه کنی برمی‌گردد تا چند سؤالِ دیگر، و دوباره و دوباره تا اینکه کامل حفظ شوی! 🪄</div>
+    </div>
+    <div class="panel">
+      <div class="lt-top">
+        <div class="lt-clock" title="زمان این دور">
+          <span class="clk-emo">⏱️</span>
+          <span class="clk-val num" id="ltClock">۰:۰۰</span>
+          <span class="clk-best">رکورد <span id="ltBest" class="num">–</span></span>
+        </div>
+        <div class="lt-phase-pill idle" id="ltPhasePill">⏳ آماده</div>
+      </div>
+
+      <div class="lt-seg" title="تقسیم زمان: محاسبه در برابر حفظ">
+        <div class="lt-seg-calc" id="ltSegCalc"></div>
+        <div class="lt-seg-memo" id="ltSegMemo"></div>
+      </div>
+      <div class="lt-seg-legend">
+        <span class="lg"><i class="sw amber"></i>محاسبه <b id="ltValCalc" class="num">۰:۰۰</b></span>
+        <span class="lg"><i class="sw green"></i>حفظ و مرور <b id="ltValMemo" class="num">۰:۰۰</b></span>
+      </div>
+
+      <div class="lt-progress">
+        <div class="lt-progress-top"><span>پیشرفت حفظ</span><b><span id="ltMastered" class="num">۰</span> / <span class="num">۵۵</span></b></div>
+        <div class="lt-bar"><div class="fill" id="ltFill"></div></div>
+      </div>
+
+      <div class="lt-boxes" id="ltBoxes"></div>
+      <div id="ltStage"></div>
+      <div class="map-foot">
+        <button class="btn ghost" id="ltReset">🧹 پاک کردن پیشرفت مرور</button>
+        <button class="btn ghost" id="ltBack">🗺️ بازگشت به نقشه</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CERTIFICATE ================= -->
+  <section class="screen" id="scr-cert" aria-label="گواهی قهرمانی">
+    <div class="cert" id="certBox">
+      <div class="medal">🏅</div>
+      <h2>گواهی قهرمان سرزمین ضرب</h2>
+      <p>این گواهی با افتخار تقدیم می‌شود به</p>
+      <div class="cname" id="certName">ساره سادات</div>
+      <p>که با تلاش و هوش خود، ضرب را از دسته‌های مساوی تا ترفندهای جادویی یاد گرفت<br>و کارخانهٔ جادویی ضرب را دوباره روشن کرد!</p>
+      <div class="cstars" id="certStars"></div>
+      <p id="certDate"></p>
+      <p style="font-size:.8rem">🤖 سرزمین ضرب · پایهٔ سوم دبستان</p>
+    </div>
+    <div class="nameform no-print">
+      <input id="nameInput" type="text" maxlength="40" placeholder="اسمت را بنویس…" aria-label="نام برای گواهی">
+      <button class="btn amber" id="nameSave">ثبت نام</button>
+    </div>
+    <div class="map-foot no-print">
+      <button class="btn" id="printBtn">🖨️ چاپ گواهی</button>
+      <button class="btn ghost" id="certBack">بازگشت به نقشه</button>
+    </div>
+  </section>
+
+  <footer class="foot no-print">
+    ساخته‌شده با ❤ برای <b>ساره سادات</b> و هم‌کلاسی‌هایش · پایهٔ سوم دبستان ·
+    <a href="../index.html">شهر اندازه‌گیری</a>
+  </footer>
+</div>
+
+<!-- result overlay -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="result-card">
+    <div id="ovEmoji" style="font-size:3rem">🎉</div>
+    <h3 id="ovTitle"></h3>
+    <div class="bigstars" id="ovStars"></div>
+    <p id="ovText"></p>
+    <div class="row">
+      <button class="btn ghost" id="ovRetry">🔁 دوباره</button>
+      <button class="btn" id="ovNext">ادامه ⬅</button>
+    </div>
+  </div>
+</div>
+<script>
+'use strict';
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const FA = '۰۱۲۳۴۵۶۷۸۹';
+const fa = n => String(n).replace(/\d/g, d => FA[d]);
+const mul = (a, b) => `${fa(a)}<span class="num">×</span>${fa(b)}`;   // LTR-safe multiplication string
+const eq = (a, b, c) => `<span class="num">${fa(a)} × ${fa(b)} = ${c === null ? '؟' : fa(c)}</span>`;
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pick = a => a[rnd(0, a.length - 1)];
+const ONES = ['صفر','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه'];
+const sayGroups = (g, k) => `${fa(g)} دستهٔ ${fa(k)}تایی`;
+
+/* ================= storage ================= */
+const KEY = 'sareh-multiply-v1';
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
+S.stars = S.stars || {};
+S.boxes = S.boxes || {};       // Leitner box (0–5) per multiplication fact
+S.lesson = !!S.lesson;
+S.examBest = S.examBest || 0;
+S.name = S.name || 'ساره سادات';
+S.muted = !!S.muted;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+/* ================= audio ================= */
+let AC = null;
+function ac() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; }
+function tone(f, t0, dur, type = 'sine', vol = .16) {
+  if (S.muted) return;
+  try {
+    const c = ac(), o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0, c.currentTime + t0);
+    g.gain.linearRampToValueAtTime(vol, c.currentTime + t0 + .02);
+    g.gain.exponentialRampToValueAtTime(.001, c.currentTime + t0 + dur);
+    o.connect(g).connect(c.destination);
+    o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + .05);
+  } catch {}
+}
+const sfx = {
+  click: () => tone(660, 0, .08, 'triangle', .1),
+  good: () => { tone(523, 0, .12, 'triangle'); tone(659, .09, .12, 'triangle'); tone(784, .18, .2, 'triangle'); },
+  bad: () => { tone(220, 0, .18, 'sawtooth', .08); tone(174, .12, .22, 'sawtooth', .08); },
+  win: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i * .12, .22, 'triangle')); },
+  jump: () => { tone(440, 0, .07, 'square', .06); tone(880, .06, .1, 'square', .06); },
+  magic: () => { [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * .07, .16, 'sine', .12)); },
+};
+
+/* ================= confetti ================= */
+const cvs = $('#confetti'), ctx = cvs.getContext('2d');
+let parts = [], confLoop = null;
+function sizeCvs() { cvs.width = innerWidth * devicePixelRatio; cvs.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); }
+sizeCvs(); addEventListener('resize', sizeCvs);
+addEventListener('resize', () => { if (window._nlFit) window._nlFit(); });
+function confetti(n = 90) {
+  const colors = ['#3FA34D', '#0FB5A6', '#FF6B57', '#FFB703', '#F45B9C', '#2E93C6', '#7C5CE6'];
+  for (let i = 0; i < n; i++) parts.push({
+    x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .3,
+    vx: (Math.random() - .5) * 2.4, vy: 2 + Math.random() * 3.2,
+    s: 5 + Math.random() * 7, r: Math.random() * Math.PI, vr: (Math.random() - .5) * .25,
+    c: colors[rnd(0, colors.length - 1)],
+  });
+  if (!confLoop) confLoop = requestAnimationFrame(confTick);
+}
+function confTick() {
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.y < innerHeight + 30);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); ctx.restore();
+  }
+  if (parts.length) confLoop = requestAnimationFrame(confTick);
+  else { confLoop = null; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+}
+
+/* ================= router ================= */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  $('#' + id).classList.add('on');
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================= stations config ================= */
+const STATIONS = [
+  { id: 'lesson', emo: '📖', name: 'کلاس جادویی', desc: 'اول اینجا! ضرب یعنی دسته‌های مساوی', a: '#3FA34D', tint: '#E4F4E8' },
+  { id: 's1', emo: '🧺', name: 'دسته‌های مساوی', desc: 'شکل را به جملهٔ ضرب تبدیل کن', a: '#2E93C6', tint: '#E3F2FB' },
+  { id: 's2', emo: '🧱', name: 'آرایه‌ها و قفسه‌ها', desc: 'ردیف و ستون بشمار؛ جای دو عدد عوض می‌شود!', a: '#7C5CE6', tint: '#EFE8FD' },
+  { id: 's3', emo: '🐰', name: 'شمارش پرشی', desc: 'با پرش‌های مساوی روی محور ضرب کن', a: '#0FB5A6', tint: '#DFF7F4' },
+  { id: 's4', emo: '⚡', name: 'جدول‌های آسان', desc: 'ضرب در ۰، ۱، ۲، ۵ و ۱۰ با الگوها', a: '#FFB703', tint: '#FFF6DE' },
+  { id: 's5', emo: '🧠', name: 'جدول‌های چالش', desc: 'ضرب در ۳ تا ۹ با فکت‌های نزدیک', a: '#FF6B57', tint: '#FFEBE7' },
+  { id: 's6', emo: '🎁', name: 'جعبهٔ ابزار جادو', desc: 'ترفندهای پیشرفتهٔ ضرب! 🪄', a: '#F45B9C', tint: '#FDE7F1' },
+  { id: 'exam', emo: '🏆', name: 'آزمون قهرمانی', desc: 'کارخانه را روشن کن و گواهی بگیر!', a: '#3FA34D', tint: '#E4F4E8' },
+];
+const GAME_IDS = ['s1', 's2', 's3', 's4', 's5', 's6'];
+const starsOf = id => S.stars[id] || 0;
+const totalStars = () => GAME_IDS.reduce((s, id) => s + starsOf(id), 0) + S.examBest;
+const unlocked = id => {
+  if (id === 'lesson') return true;
+  if (id === 'exam') return S.lesson && GAME_IDS.every(g => starsOf(g) > 0);
+  const i = GAME_IDS.indexOf(id);
+  if (i === 0) return S.lesson;
+  return starsOf(GAME_IDS[i - 1]) > 0;
+};
+const starStr = (n, max = 3) => '⭐'.repeat(n) + '<span class="off">' + '⭐'.repeat(max - n) + '</span>';
+
+function renderMap() {
+  $('#totalStars').textContent = fa(totalStars());
+  const list = $('#mapList');
+  list.innerHTML = '';
+  STATIONS.forEach(st => {
+    const open = unlocked(st.id);
+    const b = document.createElement('button');
+    b.className = 'station' + (open ? '' : ' locked');
+    b.style.setProperty('--a', st.a); b.style.setProperty('--tint', st.tint);
+    const stars = st.id === 'lesson' ? (S.lesson ? '✅' : '') :
+      st.id === 'exam' ? (S.examBest ? starStr(S.examBest) : '') : starStr(starsOf(st.id));
+    b.innerHTML = `<span class="emo">${open ? st.emo : '🔒'}</span>
+      <span class="tx"><b>${st.name}</b><small>${st.desc}</small>${open ? '' : '<span class="locknote">اول ایستگاه قبلی را کامل کن!</span>'}</span>
+      <span class="st-stars">${stars}</span>`;
+    b.addEventListener('click', () => {
+      sfx.click();
+      if (!open) { $('#mapBubble').innerHTML = 'این ایستگاه هنوز قفله! اول <b>' + STATIONS[STATIONS.indexOf(st) - 1].name + '</b> را کامل کن. 🔒'; sfx.bad(); return; }
+      if (st.id === 'lesson') startLesson();
+      else if (st.id === 'exam') startExam();
+      else startStation(st.id);
+    });
+    list.appendChild(b);
+  });
+  document.querySelectorAll('#gembar .g').forEach(g => {
+    const id = g.dataset.g;
+    g.classList.toggle('lit', id === 'lesson' ? S.lesson : starsOf(id) > 0);
+  });
+  const done = GAME_IDS.filter(g => starsOf(g) > 0).length;
+  $('#mapBubble').innerHTML = S.examBest
+    ? 'تو قهرمان سرزمین ضرب هستی! 🤖✨ کارخانه روشن شد. هر وقت خواستی دوباره بازی کن و ستاره‌های بیشتری بگیر!'
+    : done === 0
+      ? 'سلام! من <b>ضربک</b> هستم. اول به <b>کلاس جادویی</b> بیا تا ضرب را کشف کنیم، بعد ایستگاه‌ها را یکی‌یکی فتح کن!'
+      : `آفرین! تا حالا <b>${fa(done)} گوهر</b> گرفتی. ${fa(6 - done)} ایستگاه دیگه مونده تا آزمون قهرمانی باز بشه! 💪`;
+}
+
+/* ================= shared visuals ================= */
+function groupsHTML(g, k, alt = false) {
+  let h = '<div class="groups">';
+  for (let i = 0; i < g; i++) h += `<div class="gbox">${`<span class="dot${alt ? ' alt' : ''}"></span>`.repeat(k)}<span class="gcap">${fa(k)}</span></div>`;
+  return h + '</div>';
+}
+function arrayHTML(rows, cols, cls = '') {
+  let cells = '';
+  for (let i = 0; i < rows * cols; i++) cells += '<i></i>';
+  return `<div class="array ${cls}" style="grid-template-columns:repeat(${cols},26px)">${cells}</div>`;
+}
+function makeOptsInt(answer, ds) {
+  const set = [answer];
+  for (const d of ds) { if (!set.includes(d) && d >= 0) set.push(d); if (set.length === 4) break; }
+  let guard = 0;
+  while (set.length < 4 && guard++ < 80) { const d = answer + rnd(1, 9) * (rnd(0, 1) ? 1 : -1); if (d >= 0 && !set.includes(d)) set.push(d); }
+  return shuffle(set).map(v => ({ v, label: fa(v) }));
+}
+function optsHTML(opts, suffix = '') {
+  return `<div class="opts">${opts.map((o, i) =>
+    `<button class="opt" data-i="${i}"><span class="num">${o.label}</span>${suffix ? `<small style="display:block;font-size:.7rem;color:var(--muted)">${suffix}</small>` : ''}</button>`).join('')}</div>`;
+}
+
+/* ================= lesson ================= */
+const LESSON = [
+  { kind: 'intro', bubble: 'ضرب یعنی <b>دسته‌های مساوی</b>! این‌ها <b>۳ دسته</b> هستند و در هر دسته <b>۴ سیب</b> (نقطه) هست. وقتی دسته‌ها مساوی باشند، می‌توانیم ضرب کنیم.', next: 'بعدی ⬅' },
+  { kind: 'add', bubble: 'اگر دسته‌ها را یکی‌یکی جمع کنیم: <span class="num">۴ + ۴ + ۴ = ۱۲</span>. ولی جمع کردن طولانی است! ضرب یک <b>میان‌بُر</b> است.', next: 'میان‌بُر ضرب! 🚀' },
+  { kind: 'sign', bubble: 'به جای جمع، می‌نویسیم: <span class="num">۳ × ۴ = ۱۲</span>. علامت <b>×</b> یعنی «دسته‌های». پس <span class="num">۳ × ۴</span> را این‌طور می‌خوانیم: «۳ دستهٔ ۴تایی». عدد جواب را <b>حاصل‌ضرب</b> می‌گوییم.', next: 'بعدی ⬅' },
+  { kind: 'tap', target: 4, bubble: 'حالا نوبت توست! دسته‌ها را روشن کن تا <b>۴ دستهٔ ۳تایی</b> بشود و جملهٔ ضرب را ببینی.', next: 'بعدی ⬅' },
+  { kind: 'commute', bubble: 'یک راز بزرگ! <span class="num">۳ × ۴</span> و <span class="num">۴ × ۳</span> جوابشان <b>یکی</b> است، فقط دسته‌ها و تعداد عوض می‌شوند. به این می‌گوییم «جابه‌جایی» — پس نصف جدول‌ها را مجانی یاد می‌گیری! 🎉', next: 'بعدی ⬅' },
+  { kind: 'words', bubble: 'قبل از رفتن، اسمِ این عددها را یاد بگیر. با «ضربک» و «حاصل‌ضرب» آشنا شو!', next: 'بعدی ⬅' },
+  { kind: 'ready', bubble: 'عالی! حالا می‌دانی ضرب یعنی دسته‌های مساوی. آماده‌ای اولین گوهر را بگیری؟ ایستگاه‌ها سخت‌تر و جادویی‌تر می‌شوند! 🤖', next: 'پایان کلاس 🎓' },
+];
+function wordCardHTML() {
+  return `<div class="wordcard">
+    <div class="wc-title">📚 واژه‌نامهٔ ضرب</div>
+    <ul>
+      <li class="main"><span class="tag">مهم</span><span><b>ضرب</b> — راهِ سریعِ شمردنِ دسته‌های مساوی؛ مثل ۳×۴ که همان ۴+۴+۴ است.</span></li>
+      <li><span class="tag">علامت</span><span><b>×</b> — علامت ضرب؛ یعنی «دسته‌های». ۳×۴ یعنی ۳ دستهٔ ۴تایی.</span></li>
+      <li><span class="tag">عدد</span><span><b>عامل</b> — عددهایی که در هم ضرب می‌شوند (مثل ۳ و ۴).</span></li>
+      <li><span class="tag">جواب</span><span><b>حاصل‌ضرب</b> — جوابِ ضرب؛ در ۳×۴=۱۲ عدد ۱۲ حاصل‌ضرب است.</span></li>
+      <li><span class="tag">شکل</span><span><b>آرایه</b> — چیدمان مرتب در ردیف و ستون که ضرب را نشان می‌دهد.</span></li>
+    </ul>
+    <div class="wc-note">💡 اسم من از همین خانواده است: <b>ضربک</b>، رباتِ کوچولوی ضرب!</div>
+  </div>`;
+}
+let L = { step: 0, k: 0 };
+function startLesson() { L = { step: 0, k: 0 }; show('scr-lesson'); renderLesson(); }
+function renderLesson() {
+  const st = LESSON[L.step];
+  $('#lessonStepLab').textContent = `قدم ${fa(L.step + 1)} از ${fa(LESSON.length)}`;
+  $('#lessonBubble').innerHTML = st.bubble;
+  $('#lessonHint').textContent = '';
+  const stage = $('#lessonStage');
+  if (st.kind === 'intro') {
+    stage.innerHTML = groupsHTML(3, 4) + `<div class="arr-lab">۳ دسته، هر کدام ۴ تا</div>`;
+  } else if (st.kind === 'add') {
+    stage.innerHTML = groupsHTML(3, 4) + `<div class="eq-line"><span class="term num">۴ + ۴ + ۴</span><span class="op">=</span><span class="term num" style="color:var(--pink)">۱۲</span><span class="say">همان جمعِ تکراری!</span></div>`;
+  } else if (st.kind === 'sign') {
+    stage.innerHTML = groupsHTML(3, 4) + `<div class="eq-line"><span class="term num">۳ × ۴</span><span class="op">=</span><span class="term num" style="color:var(--pink)">۱۲</span><span class="say">سه دستهٔ چهارتایی، می‌شود دوازده</span></div>`;
+  } else if (st.kind === 'words') {
+    stage.innerHTML = wordCardHTML();
+  } else if (st.kind === 'commute') {
+    stage.innerHTML = `<div class="arr-pair"><div class="col">${arrayHTML(3, 4)}<div class="cap">۳ × ۴ = ۱۲</div></div><div style="align-self:center;font-size:2rem;color:var(--amber-d)">🔄</div><div class="col">${arrayHTML(4, 3)}<div class="cap">۴ × ۳ = ۱۲</div></div></div>`;
+  } else if (st.kind === 'ready') {
+    stage.innerHTML = groupsHTML(4, 3) + `<div class="eq-line"><span class="term num">۴ × ۳ = ۱۲</span><span class="say">تو آماده‌ای! 🤖</span></div>`;
+  } else if (st.kind === 'tap') {
+    // interactive: light up groups (1..4) of 3
+    stage.innerHTML = `<div class="groups" id="tapGroups">` + Array.from({ length: 4 }, (_, i) =>
+      `<button class="gbox tapbox${i < L.k ? ' on' : ''}" data-i="${i}" aria-label="دستهٔ ${fa(i + 1)}">${'<span class="dot"></span>'.repeat(3)}<span class="gcap">۳</span></button>`).join('') + `</div>
+      <div class="eq-line" id="tapEq"></div>`;
+    stage.querySelectorAll('.tapbox').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.i;
+      L.k = b.classList.contains('on') ? i : i + 1;
+      sfx.click();
+      stage.querySelectorAll('.tapbox').forEach((q, j) => q.classList.toggle('on', j < L.k));
+      $('#tapEq').innerHTML = L.k ? `<span class="term num">${fa(L.k)} × ۳</span><span class="op">=</span><span class="term num" style="color:var(--pink)">${fa(L.k * 3)}</span><span class="say">${sayGroups(L.k, 3)}</span>` : '<span class="say">روی دسته‌ها بزن!</span>';
+      if (L.k === st.target) { sfx.good(); $('#lessonHint').textContent = `آفرین! ${sayGroups(L.k, 3)} = ${fa(L.k * 3)} 🌟`; }
+      else $('#lessonHint').textContent = `الان ${fa(L.k)} دسته روشن است؛ هدف: ${fa(st.target)} دسته`;
+      updateLessonBtns();
+    }));
+    $('#tapEq').innerHTML = '<span class="say">روی دسته‌ها بزن تا روشن شوند!</span>';
+    $('#lessonHint').textContent = `روی دسته‌ها بزن تا ${fa(st.target)} دسته روشن شود`;
+  }
+  $('#lessonBack').textContent = L.step === 0 ? '🗺️ نقشه' : 'قبلی';
+  $('#lessonNext').textContent = st.next;
+  updateLessonBtns();
+}
+function updateLessonBtns() {
+  const st = LESSON[L.step];
+  $('#lessonNext').disabled = st.target !== undefined && L.k !== st.target;
+}
+$('#lessonBack').addEventListener('click', () => {
+  sfx.click();
+  if (L.step === 0) { show('scr-map'); renderMap(); }
+  else { L.step--; L.k = 0; renderLesson(); }
+});
+$('#lessonNext').addEventListener('click', () => {
+  const st = LESSON[L.step];
+  if (st.target !== undefined && L.k !== st.target) return;
+  sfx.click();
+  if (L.step === LESSON.length - 1) {
+    const first = !S.lesson;
+    S.lesson = true; save();
+    if (first) { confetti(120); sfx.win(); }
+    show('scr-map'); renderMap();
+  } else { L.step++; L.k = 0; renderLesson(); }
+});
+
+/* ================= quiz engine ================= */
+let Q = null;
+function runQuiz(cfg) {
+  Q = Object.assign({ idx: 0, mistakes: 0, locked: false }, cfg);
+  show(cfg.screen);
+  if (cfg.titleEl) $(cfg.titleEl).textContent = cfg.title;
+  renderQ();
+}
+function renderQ() {
+  const q = Q.qs[Q.idx];
+  Q.locked = false;
+  $(Q.lvlEl).textContent = `پرسش ${fa(Q.idx + 1)} از ${fa(Q.qs.length)}`;
+  $(Q.bubbleEl).innerHTML = q.prompt;
+  $(Q.hintEl).textContent = '';
+  if (Q.heartsEl) $(Q.heartsEl).innerHTML = Array.from({ length: 3 }, (_, i) => `<span class="${i < 3 - Q.mistakes ? '' : 'off'}">❤️</span>`).join('');
+  $(Q.dotsEl).innerHTML = Q.qs.map((_, i) => `<i class="${i < Q.idx ? 'done' : i === Q.idx ? 'cur' : ''}"></i>`).join('');
+  window._nlFit = null;
+  RENDER[q.type](q, $(Q.stageEl));
+}
+function judge(ok, explain, guide) {
+  if (Q.locked) return;
+  const hint = $(Q.hintEl);
+  if (ok) {
+    Q.locked = true; sfx.good();
+    hint.style.color = 'var(--teal-d)';
+    hint.innerHTML = '✅ ' + explain;
+    setTimeout(() => { Q.idx++; Q.idx < Q.qs.length ? renderQ() : Q.onDone(Q.mistakes); }, Q.retryMode ? 1500 : 2400);
+  } else {
+    Q.mistakes++; sfx.bad();
+    if (Q.heartsEl) $(Q.heartsEl).innerHTML = Array.from({ length: 3 }, (_, i) => `<span class="${i < Math.max(0, 3 - Q.mistakes) ? '' : 'off'}">❤️</span>`).join('');
+    hint.style.color = 'var(--coral)';
+    hint.innerHTML = '💡 ' + (Q.retryMode ? (guide || 'دوباره فکر کن، تو می‌تونی!') : explain);
+    if (!Q.retryMode) {
+      Q.locked = true;
+      setTimeout(() => { Q.idx++; Q.idx < Q.qs.length ? renderQ() : Q.onDone(Q.mistakes); }, 2600);
+    }
+  }
+}
+
+/* ================= overlay ================= */
+function showOverlay({ emoji, title, stars, text, retryLabel, nextLabel, onRetry, onNext }) {
+  $('#ovEmoji').textContent = emoji;
+  $('#ovTitle').textContent = title;
+  $('#ovStars').innerHTML = stars === null ? '' : starStr(stars);
+  $('#ovText').innerHTML = text;
+  $('#ovRetry').textContent = retryLabel || '🔁 دوباره';
+  $('#ovNext').textContent = nextLabel || 'ادامه ⬅';
+  $('#overlay').classList.add('on');
+  $('#ovRetry').onclick = () => { sfx.click(); $('#overlay').classList.remove('on'); onRetry(); };
+  $('#ovNext').onclick = () => { sfx.click(); $('#overlay').classList.remove('on'); onNext(); };
+}
+
+/* ================= station flow ================= */
+function startStation(id) {
+  const st = STATIONS.find(s => s.id === id);
+  runQuiz({
+    screen: 'scr-game', titleEl: '#gTitle', title: st.emo + ' ' + st.name,
+    bubbleEl: '#gBubble', stageEl: '#gStage', hintEl: '#gHint', dotsEl: '#gDots',
+    lvlEl: '#gLvl', heartsEl: '#gHearts', retryMode: true,
+    qs: GEN[id](),
+    onDone: mistakes => {
+      const stars = clamp(3 - mistakes, 1, 3);
+      const improved = stars > starsOf(id);
+      S.stars[id] = Math.max(starsOf(id), stars); save();
+      confetti(stars === 3 ? 140 : 80); sfx.win();
+      const i = GAME_IDS.indexOf(id);
+      const nextId = i < 5 ? GAME_IDS[i + 1] : 'exam';
+      const nextSt = STATIONS.find(s => s.id === nextId);
+      showOverlay({
+        emoji: '💎', title: 'گوهر گرفتی!', stars,
+        text: improved ? `ایستگاه «${st.name}» با ${fa(stars)} ستاره تمام شد!${stars === 3 ? ' بی‌نقص بودی! 🌟' : ''}` : `ستاره‌های این ایستگاه: ${fa(stars)}. برای ۳ ستاره، بدون اشتباه بازی کن!`,
+        nextLabel: nextId === 'exam' ? '🏆 آزمون قهرمانی' : `${nextSt.emo} ایستگاه بعدی`,
+        onRetry: () => startStation(id),
+        onNext: () => { if (unlocked(nextId)) { nextId === 'exam' ? startExam() : startStation(nextId); } else { show('scr-map'); renderMap(); } },
+      });
+      renderMap();
+    },
+  });
+}
+
+/* ================= exam flow ================= */
+function startExam() {
+  const qs = [GEN.s1()[0], GEN.s2()[1], GEN.s3()[2], GEN.s4()[1], GEN.s5()[2], GEN.s6()[0]];
+  qs.push(GEN.s5()[4], GEN.s6()[3]);
+  shuffle(qs);
+  runQuiz({
+    screen: 'scr-exam', titleEl: null, title: '',
+    bubbleEl: '#exBubble', stageEl: '#exStage', hintEl: '#exHint', dotsEl: '#exDots',
+    lvlEl: '#exLvl', heartsEl: null, retryMode: false, qs,
+    onDone: mistakes => {
+      const score = qs.length - mistakes;
+      if (score >= 6) {
+        const stars = score >= 8 ? 3 : score >= 7 ? 2 : 1;
+        S.examBest = Math.max(S.examBest, stars); save();
+        confetti(220); sfx.win();
+        showOverlay({
+          emoji: '🤖', title: 'کارخانه روشن شد!', stars,
+          text: `از ${fa(qs.length)} پرسش، ${fa(score)} تا درست! تو حالا قهرمان ضرب هستی. گواهی‌ات آماده است!`,
+          retryLabel: '🔁 آزمون دوباره', nextLabel: '🏅 گواهی من',
+          onRetry: startExam, onNext: openCert,
+        });
+      } else {
+        sfx.bad();
+        showOverlay({
+          emoji: '🌱', title: 'نزدیک بودی!', stars: null,
+          text: `از ${fa(qs.length)} پرسش، ${fa(score)} تا درست شد. برای روشن کردن کارخانه باید دست‌کم ${fa(6)} تا درست باشد. ایستگاه‌ها را تمرین کن و برگرد!`,
+          retryLabel: '🔁 همین حالا دوباره', nextLabel: '🗺️ نقشه',
+          onRetry: startExam, onNext: () => { show('scr-map'); renderMap(); },
+        });
+      }
+      renderMap();
+    },
+  });
+}
+
+/* ================= renderers ================= */
+function wireOpts(stage, q, explain, guide) {
+  const btns = [...stage.querySelectorAll('.opt')];
+  btns.forEach(b => b.addEventListener('click', () => {
+    const ok = q.opts[+b.dataset.i].v === q.answer;
+    if (ok) {
+      b.classList.add('good'); btns.forEach(x => x.disabled = true);
+      judge(true, explain);
+    } else {
+      b.classList.add('bad'); b.disabled = true;
+      if (!Q.retryMode) { btns.forEach(x => { x.disabled = true; if (q.opts[+x.dataset.i].v === q.answer) x.classList.add('good'); }); }
+      judge(false, explain, guide);
+    }
+  }));
+}
+
+const RENDER = {
+  // ---- equal groups ----
+  groups(q, stage) {
+    stage.innerHTML = groupsHTML(q.g, q.k, q.alt) + optsHTML(q.opts);
+    wireOpts(stage, q,
+      `${sayGroups(q.g, q.k)} می‌شود <span class="num">${fa(q.g)} × ${fa(q.k)} = ${fa(q.answer)}</span>. دسته‌ها بشمار (${fa(q.g)})، بعد تعداد هر دسته (${fa(q.k)}).`,
+      `اول دسته‌ها را بشمار (${fa(q.g)})، بعد در هر دسته چند نقطه هست (${fa(q.k)})؟ می‌شود ${fa(q.g)} دستهٔ ${fa(q.k)}تایی.`);
+  },
+
+  // ---- array: product ----
+  array(q, stage) {
+    stage.innerHTML = arrayHTML(q.rows, q.cols) + `<div class="arr-lab">${fa(q.rows)} ردیف و ${fa(q.cols)} ستون</div>` + optsHTML(q.opts);
+    wireOpts(stage, q,
+      `آرایهٔ ${fa(q.rows)}×${fa(q.cols)} یعنی ${fa(q.rows)} ردیفِ ${fa(q.cols)}تایی = <span class="num">${fa(q.answer)}</span>.`,
+      `یک ردیف را بشمار (${fa(q.cols)})، بعد ردیف‌ها را (${fa(q.rows)}). می‌شود ${fa(q.rows)} × ${fa(q.cols)}.`);
+  },
+
+  // ---- array: commutative (rotate) ----
+  comm(q, stage) {
+    stage.innerHTML = `<div class="arr-pair"><div class="col">${arrayHTML(q.a, q.b)}<div class="cap">${fa(q.a)} × ${fa(q.b)}</div></div><div style="align-self:center;font-size:2rem;color:var(--amber-d)">🔄</div><div class="col">${arrayHTML(q.b, q.a)}<div class="cap">${fa(q.b)} × ${fa(q.a)} = ؟</div></div></div>` + optsHTML(q.opts);
+    wireOpts(stage, q,
+      `آرایه را چرخاندیم! ${fa(q.a)}×${fa(q.b)} و ${fa(q.b)}×${fa(q.a)} همان ${fa(q.answer)} نقطه دارند. <b>جابه‌جایی</b>: جواب یکی است!`,
+      `نقطه‌ها کم یا زیاد نشدند، فقط چرخیدند. پس جواب همان ${fa(q.a * q.b)} است.`);
+  },
+
+  // ---- skip counting on number line (tap landing) ----
+  skip(q, stage) {
+    const hops = q.jumps + q.extra, max = hops * q.step, answer = q.jumps * q.step;
+    stage.innerHTML = `<div class="eq-line" style="margin-bottom:4px"><span class="term num">${fa(q.jumps)} × ${fa(q.step)}</span><span class="op">=</span><span class="q">؟</span><span class="say">${fa(q.jumps)} پرشِ ${fa(q.step)}تایی از صفر — کجا می‌رسی؟</span></div>` + nlSkip(q, hops, max);
+    const wrap = stage.querySelector('.nl');
+    const bunny = wrap.querySelector('.bunny');
+    const fit = () => { const spacing = (wrap.clientWidth * 0.9) / max; wrap.style.setProperty('--tick', clamp(spacing * 0.82, 20, 40) + 'px'); };
+    fit(); window._nlFit = fit;
+    wrap.querySelectorAll('.tickbtn').forEach(b => b.addEventListener('click', () => {
+      const v = +b.dataset.v;
+      if (v === answer) {
+        b.classList.add('good'); bunny.style.left = pct(v, max); sfx.jump();
+        wrap.querySelectorAll('.tickbtn').forEach(x => x.disabled = true);
+        judge(true, `قورباغه ${fa(q.jumps)} پرشِ ${fa(q.step)}تایی زد و به <span class="num">${fa(answer)}</span> رسید! ${fa(q.jumps)} × ${fa(q.step)} = ${fa(answer)}.`);
+      } else {
+        b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 600);
+        if (!Q.retryMode) { const t = wrap.querySelector(`.tickbtn[data-v="${answer}"]`); if (t) t.classList.add('good'); bunny.style.left = pct(answer, max); }
+        judge(false, `${fa(q.jumps)} × ${fa(q.step)} = ${fa(answer)}. هر پرش ${fa(q.step)} تا جلو می‌رود: ${Array.from({ length: q.jumps }, (_, i) => fa((i + 1) * q.step)).join(' ، ')}.`,
+          `روی خانه‌های رنگی با انگشت بشمار: هر پرش ${fa(q.step)} تا جلو. ${fa(q.jumps)} بار بپر!`);
+      }
+    }));
+  },
+
+  // ---- plain fact MCQ with strategy tip ----
+  fact(q, stage) {
+    stage.innerHTML = `<div class="fact"><span class="n num">${fa(q.a)}</span><span class="o">×</span><span class="n num">${fa(q.b)}</span><span class="o">=</span><span class="n ans">؟</span></div>` +
+      (q.tip ? `<div class="tipcard">🪄 ${q.tip}</div>` : '') + optsHTML(q.opts);
+    wireOpts(stage, q,
+      `${fa(q.a)} × ${fa(q.b)} = <span class="num">${fa(q.answer)}</span>.` + (q.tip ? ' ' + q.tip : ''),
+      q.guide || 'با کمک راهنمای جادویی فکر کن!');
+  },
+
+  // ---- 9s finger trick ----
+  nine(q, stage) {
+    stage.innerHTML =
+      `<div class="tipcard">🖐️ <b>ترفند ۹ با انگشت‌ها:</b> هر دو دستت را باز کن تا <b>۱۰ انگشت</b> شود. از چپ به راست بشمار و انگشتِ شمارهٔ <b>${fa(q.n)}</b> را <b>خم کن</b>. حالا انگشت‌های بازِ <b>یک‌طرف</b> رقمِ دهگان و انگشت‌های بازِ <b>طرفِ دیگر</b> رقمِ یکان می‌شوند.</div>` +
+      handsHTML(q.n) +
+      `<div class="fin-readout"><div class="box"><small>سمت چپ = دهگان</small><span class="v num">${fa(q.tens)}</span></div><div class="box" style="border-color:var(--coral)"><small>خم‌شده</small><span class="v" style="color:var(--coral)">${fa(q.n)}</span></div><div class="box"><small>سمت راست = یکان</small><span class="v num">${fa(q.ones)}</span></div></div>` +
+      `<div class="tipcard" style="background:#EAF8E7;border-color:#B7E2AE;color:#2E7D26">✍️ ${fa(q.tens)} دهگان و ${fa(q.ones)} یکان → <b>${fa(q.answer)}</b>، پس ۹ × ${fa(q.n)} = ${fa(q.answer)} 🎉 (دقت کن: جمع دو رقم همیشه ۹ می‌شود!)</div>` +
+      optsHTML(q.opts);
+    wireOpts(stage, q,
+      `انگشت ${fa(q.n)} خم شد ← ${fa(q.tens)} انگشتِ یک طرف (دهگان) و ${fa(q.ones)} انگشتِ طرف دیگر (یکان) = <span class="num">${fa(q.answer)}</span>.`,
+      `انگشت‌های بازِ یک‌طرفِ انگشت خم‌شده را بشمار (دهگان)، بعد طرفِ دیگر را (یکان).`);
+  },
+
+  // ---- double twice (×2 → ×4 → ×8) ----
+  dbl(q, stage) {
+    const d2 = q.n * 2, d4 = q.n * 4, d8 = q.n * 8;
+    const step = (big, lab, pink) => `<div class="step"${pink ? ' style="border-color:var(--pink)"' : ''}><span class="big num"${pink ? ' style="color:var(--pink)"' : ''}>${big}</span><small>${lab}</small></div>`;
+    stage.innerHTML =
+      `<div class="tipcard">🔁 <b>دو‌برابر، دوبار!</b> برای جدول ۸ لازم نیست چیزی تازه حفظ کنی؛ از ۲ شروع کن و هر بار جواب را <b>با خودش جمع کن</b> (دو‌برابر کن).</div>` +
+      `<div class="chain">` +
+        step(`${fa(2)}×${fa(q.n)}=${fa(d2)}`, 'این را بلدیم') +
+        `<span class="arw">×۲</span>` +
+        step(`${fa(4)}×${fa(q.n)}=${fa(d4)}`, `${fa(d2)} + ${fa(d2)}`) +
+        `<span class="arw">×۲</span>` +
+        step(`${fa(8)}×${fa(q.n)}=؟`, `${fa(d4)} + ${fa(d4)} = ؟`, true) +
+      `</div>` +
+      optsHTML(q.opts);
+    wireOpts(stage, q,
+      `${fa(2)}×${fa(q.n)}=${fa(d2)} → دو‌برابر → ${fa(4)}×${fa(q.n)}=${fa(d4)} → دوباره دو‌برابر → ${fa(d4)}+${fa(d4)}=<span class="num">${fa(d8)}</span>، پس ۸×${fa(q.n)}=${fa(d8)}!`,
+      `جواب ۴×${fa(q.n)} که ${fa(d4)} است را با خودش جمع کن: ${fa(d4)} + ${fa(d4)} = ${fa(d8)}.`);
+  },
+
+  // ---- 5 = half of 10 ----
+  half(q, stage) {
+    const t10 = q.n * 10, t5 = q.n * 5;
+    stage.innerHTML =
+      `<div class="tipcard">✂️ <b>۵ نصفِ ۱۰ است.</b> پس ${fa(q.n)}×۵ دقیقاً نصفِ ${fa(q.n)}×۱۰ می‌شود. اول ${fa(q.n)}×۱۰ = <b>${fa(t10)}</b> را که آسان است حساب کن، بعد نصفش کن.</div>` +
+      halveHTML(q.n) +
+      `<div class="tipcard" style="background:#EAF8E7;border-color:#B7E2AE;color:#2E7D26">✍️ نصفِ ${fa(t10)} می‌شود <b>${fa(t5)}</b> → پس ${fa(q.n)} × ۵ = ${fa(t5)}.</div>` +
+      optsHTML(q.opts);
+    wireOpts(stage, q,
+      `${fa(q.n)}×۱۰=${fa(t10)}، نصفِ آن ${fa(t5)} → پس ${fa(q.n)}×۵=<span class="num">${fa(t5)}</span>!`,
+      `${fa(t10)} را به دو قسمت مساوی تقسیم کن؛ هر قسمت نصف است (${fa(t5)}).`);
+  },
+
+  // ---- break apart (distributive) ----
+  break(q, stage) {
+    const p1 = q.a * q.p, p2 = q.a * q.r;
+    stage.innerHTML =
+      `<div class="tipcard">🧩 <b>عدد سخت را بشکن!</b> ${fa(q.b)} را که سخت است، به ${fa(q.p)} + ${fa(q.r)} تقسیم کن. حالا هر تکه را در ${fa(q.a)} ضرب کن (این‌ها را بلدی) و آخر جمعشان کن.</div>` +
+      `<div class="split-wrap"><div class="split-box">${arrayHTML(q.a, q.p, 'rhl')}<div class="cap">${fa(q.a)} × ${fa(q.p)} = ${fa(p1)}</div></div><div style="align-self:center;font-size:1.8rem;font-weight:900;color:var(--amber-d)">+</div><div class="split-box">${arrayHTML(q.a, q.r)}<div class="cap">${fa(q.a)} × ${fa(q.r)} = ${fa(p2)}</div></div></div>` +
+      `<div class="eq-line"><span class="term num">${fa(p1)} + ${fa(p2)}</span><span class="op">=</span><span class="q">؟</span><span class="say">پس ${fa(q.a)} × ${fa(q.b)} چند می‌شود؟</span></div>` + optsHTML(q.opts);
+    wireOpts(stage, q,
+      `${fa(q.a)}×${fa(q.p)}=${fa(p1)} و ${fa(q.a)}×${fa(q.r)}=${fa(p2)}، جمعشان ${fa(p1)}+${fa(p2)}=${fa(p1 + p2)} → پس ${fa(q.a)}×${fa(q.b)}=<span class="num">${fa(q.answer)}</span>!`,
+      `دو تکه را جمع کن: ${fa(p1)} + ${fa(p2)} = ${fa(q.answer)}.`);
+  },
+
+  // ---- nearby fact (one more group) ----
+  nearby(q, stage) {
+    const base = q.a * q.b;
+    stage.innerHTML =
+      `<div class="tipcard">👈 <b>از همسایه کمک بگیر!</b> ${fa(q.a)}×${fa(q.b)} را که بلدی = <b>${fa(base)}</b>. برای ${fa(q.a)}×${fa(q.b + 1)} فقط <b>یک دستهٔ ${fa(q.a)}تایی</b> بیشتر اضافه کن.</div>` +
+      `<div class="eq-line"><span class="term num">${fa(base)}</span><span class="op">+ ${fa(q.a)}</span><span class="op">=</span><span class="q">؟</span><span class="say">${fa(q.a)}×${fa(q.b)} به‌اضافهٔ یک دستهٔ ${fa(q.a)}تایی</span></div>` + optsHTML(q.opts);
+    wireOpts(stage, q,
+      `${fa(base)} + ${fa(q.a)} = <span class="num">${fa(base + q.a)}</span> → پس ${fa(q.a)}×${fa(q.b + 1)}=${fa(base + q.a)}!`,
+      `به ${fa(base)} یک دستهٔ ${fa(q.a)}تایی اضافه کن: ${fa(base)} + ${fa(q.a)} = ${fa(base + q.a)}.`);
+  },
+};
+
+/* ---- number line for skip counting ---- */
+const pct = (v, max) => ((30 + v / max * 540) / 600 * 100) + '%';
+function nlSkip(q, hops, max) {
+  let ticks = '', btns = '';
+  for (let i = 0; i <= max; i++) {
+    const x = 30 + i / max * 540;
+    const land = i % q.step === 0;
+    ticks += `<line x1="${x}" y1="112" x2="${x}" y2="${112 - (land ? 18 : 8)}" stroke="${land ? '#2C7D38' : '#B7CDBB'}" stroke-width="${land ? 2.4 : 1.2}"/>`;
+  }
+  for (let j = 0; j <= hops; j++) {
+    const v = j * q.step, x = 30 + v / max * 540;
+    ticks += `<text x="${x}" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F3D2B" font-family="inherit">${fa(v)}</text>`;
+    btns += `<button class="tickbtn" data-v="${v}" style="left:${pct(v, max)}" aria-label="نقطهٔ ${fa(v)}">${fa(v)}</button>`;
+  }
+  return `<div class="nl-wrap"><div class="nl"><span class="bunny" style="left:${pct(0, max)}">🐰</span>
+    <svg viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="20" y1="112" x2="580" y2="112" stroke="#2C7D38" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M580 112 l-12 -7 v14 z" fill="#2C7D38"/>${ticks}
+    </svg>${btns}</div></div>`;
+}
+function handsHTML(bend) {
+  const f = i => `<div class="finger${i === bend ? ' bent' : (i < bend ? ' tens' : ' ones')}">${fa(i)}</div>`;
+  let h = '<div class="hands">';
+  h += '<div class="hand">' + [1, 2, 3, 4, 5].map(f).join('') + '</div>';
+  h += '<div class="hand">' + [6, 7, 8, 9, 10].map(f).join('') + '</div>';
+  return h + '</div>';
+}
+function halveHTML(n) {
+  const t10 = n * 10;
+  let segs = '';
+  for (let i = 0; i < n; i++) segs += `<div class="seg on"></div>`;
+  let segs2 = '';
+  for (let i = 0; i < n; i++) segs2 += `<div class="seg ${i < Math.ceil(n / 2) ? 'half' : ''}"></div>`;
+  return `<div class="halve">
+    <div><div class="bar">${segs}</div><div class="cap">${fa(n)} × ۱۰ = ${fa(t10)}</div></div>
+    <div style="font-size:1.6rem;color:var(--amber-d);font-weight:900">✂️</div>
+    <div><div class="bar">${Array.from({ length: n }, (_, i) => `<div class="seg ${i < Math.floor(n / 2) ? 'half' : ''}"></div>`).join('')}</div><div class="cap">نصفش = ${fa(n)} × ۵</div></div>
+  </div>`;
+}
+
+/* ================= question generators ================= */
+const GEN = {
+  s1() {
+    const combos = [[3, 4], [4, 5], [2, 6], [5, 3], [4, 4]];
+    return shuffle(combos.slice()).slice(0, 5).map(([g, k]) => {
+      const answer = g * k;
+      return {
+        type: 'groups', g, k, alt: rnd(0, 1), answer,
+        prompt: 'این شکل چند تا است؟ اول <b>دسته‌ها</b> را بشمار، بعد تعداد هر دسته! 🧺',
+        opts: makeOptsInt(answer, [g + k, g * k + g, g * k - k, g * k + 1, g * k - 1]),
+      };
+    });
+  },
+  s2() {
+    const a1 = [3, 4], a2 = [4, 5], a3 = [2, 7], a4 = [5, 3];
+    const prod = ([r, c]) => {
+      const answer = r * c;
+      return { type: 'array', rows: r, cols: c, answer, prompt: 'این قفسهٔ آرایه چند تا دارد؟ ردیف و ستون را ضرب کن! 🧱', opts: makeOptsInt(answer, [r + c, answer + r, answer - c, answer + 1]) };
+    };
+    const comm = ([r, c]) => ({
+      type: 'comm', a: r, b: c, answer: r * c,
+      prompt: 'آرایه را چرخاندیم! حالا <b>ستون‌ها</b> شده‌اند ردیف. جواب چند است؟ 🔄',
+      opts: makeOptsInt(r * c, [r * c + r, r * c + c, r + c, r * c - 1]),
+    });
+    return [prod(a1), comm(a2), prod(a3), comm(a4), prod([4, 4])];
+  },
+  s3() {
+    const mk = (step, jumps) => ({
+      type: 'skip', step, jumps, extra: rnd(1, 2), answer: step * jumps,
+      prompt: `قورباغه می‌خواهد <b>${fa(jumps)} پرشِ ${fa(step)}تایی</b> بزند! از صفر شروع کن و هر بار ${fa(step)} تا جلو برو؛ روی نقطه‌ای که می‌رسد بزن. 🐰`,
+    });
+    return [mk(2, 5), mk(5, 3), mk(3, 4), mk(4, 5), mk(5, 4)];
+  },
+  s4() {
+    const tips = {
+      0: 'هر عددی در ۰ ضرب شود، جواب <b>صفر</b> می‌شود! هیچ دسته‌ای نداری.',
+      1: 'ضرب در ۱ عدد را <b>عینِ خودش</b> نگه می‌دارد؛ فقط یک دسته داری.',
+      2: 'ضرب در ۲ یعنی <b>دو‌برابر</b>؛ همان عدد را با خودش جمع کن.',
+      5: 'ضرب در ۵ همیشه به <b>۰ یا ۵</b> ختم می‌شود؛ نصفِ ضربِ ۱۰ است.',
+      10: 'ضرب در ۱۰ فقط یک <b>صفر</b> به آخر عدد اضافه می‌کند.',
+    };
+    const mk = (a, b) => {
+      const answer = a * b;
+      return {
+        type: 'fact', a, b, answer, tip: tips[a] || tips[b],
+        guide: 'به الگوی این جدول فکر کن!',
+        prompt: 'جدول آسان! جواب را با کمک راهنمای زرد پیدا کن. ⚡',
+        opts: makeOptsInt(answer, [answer + a, answer - a, answer + 10, answer + 1, a + b]),
+      };
+    };
+    return [mk(2, 7), mk(5, 6), mk(10, 4), mk(1, 9), mk(0, 8)];
+  },
+  s5() {
+    const mk = (a, b) => {
+      const answer = a * b;
+      const tips = {
+        3: `۳×${fa(b)} یعنی ۲×${fa(b)} به‌اضافهٔ یک دستهٔ ${fa(b)}تایی.`,
+        4: `۴ یعنی دو‌بارِ دو‌ برابر! ۲×${fa(b)}=${fa(2 * b)}، دو‌برابرش کن.`,
+        6: `۶ یعنی ۵ تا به‌اضافهٔ ۱ تا: ۵×${fa(b)}=${fa(5 * b)}، بعد ${fa(b)} تا اضافه کن.`,
+        7: `۷ یعنی ۵ تا به‌اضافهٔ ۲ تا: ۵×${fa(b)}=${fa(5 * b)}، بعد ${fa(2 * b)} تا اضافه کن.`,
+        8: `۸ یعنی دو‌بار دو‌ برابر؛ ۴×${fa(b)}=${fa(4 * b)} را دو‌برابر کن.`,
+        9: `۹ یعنی ۱۰ تا منهای ۱ دسته: ${fa(10 * b)} − ${fa(b)}.`,
+      };
+      return {
+        type: 'fact', a, b, answer, tip: tips[a] || tips[b],
+        guide: 'از یک فکت نزدیک کمک بگیر!',
+        prompt: 'جدول چالش! با راهنمای جادویی جواب را بساز. 🧠',
+        opts: makeOptsInt(answer, [answer + a, answer - a, answer + b, answer - b, answer + 10]),
+      };
+    };
+    return [mk(3, 7), mk(4, 6), mk(6, 7), mk(7, 8), mk(9, 6)];
+  },
+  s6() {
+    // 🖐️ 9-finger (shown several times so the 1..8 / 8..1 pattern becomes obvious)
+    const mkNine = () => {
+      const n = rnd(2, 9), tens = n - 1, ones = 10 - n, ans9 = 9 * n;
+      return {
+        type: 'nine', n, tens, ones, answer: ans9,
+        prompt: `🖐️ ترفند انگشت‌ها برای <b>۹ × ${fa(n)}</b>! انگشتِ شمارهٔ ${fa(n)} را خم کن، بعد دهگان و یکان را از روی انگشت‌های باز بخوان.`,
+        opts: makeOptsInt(ans9, [ans9 + 9, ans9 - 9, ans9 + 10, ans9 + 1, tens * 10 + (ones + 1)]),
+      };
+    };
+    // 🔁 double twice (×2 → ×4 → ×8)
+    const mkDbl = () => {
+      const n = rnd(3, 7);
+      return {
+        type: 'dbl', n, answer: n * 8,
+        prompt: `🔁 جدول ۸ را فقط با «دو‌برابر کردن» بساز! ${fa(2)}×${fa(n)} را یک‌بار دو‌برابر کن (می‌شود ۴×${fa(n)})، بعد دوباره (می‌شود ۸×${fa(n)}).`,
+        opts: makeOptsInt(n * 8, [n * 4, n * 6, n * 8 + n, n * 8 - 2, n * 8 - n]),
+      };
+    };
+    // ✂️ 5 = half of 10
+    const mkHalf = () => {
+      const n = rnd(3, 9);
+      return {
+        type: 'half', n, answer: n * 5,
+        prompt: `✂️ ضرب در ۵ آسان است! چون ۵ نصفِ ۱۰ است، اول ${fa(n)}×۱۰ را پیدا کن و بعد نصفش کن.`,
+        opts: makeOptsInt(n * 5, [n * 10, n * 5 + 5, n * 5 - 5, n * 4, n * 5 + 10]),
+      };
+    };
+    // 🧩 break apart (distributive): split b into 5 + r
+    const mkBreak = () => {
+      const a = pick([6, 7, 8]), b = pick([6, 7, 8, 9]), p = 5, r = b - p;
+      return {
+        type: 'break', a, b, p, r, answer: a * b,
+        prompt: `🧩 عدد سخت را بشکن! ${fa(b)} را می‌کنیم ${fa(p)} + ${fa(r)}، هر تکه را در ${fa(a)} ضرب کن و بعد جمع کن.`,
+        opts: makeOptsInt(a * b, [a * p + a * r + a, a * p, a * b + a, a * b - a, a * r * 2]),
+      };
+    };
+    // 👈 nearby fact (one more group)
+    const mkNear = () => {
+      const a = pick([6, 7, 8]), b = pick([3, 4, 5, 6, 7, 8]);
+      return {
+        type: 'nearby', a, b, answer: a * (b + 1),
+        prompt: `👈 از همسایه کمک بگیر! ${fa(a)}×${fa(b)} را که بلدی، فقط <b>یک دستهٔ ${fa(a)}تایی</b> اضافه کن تا ${fa(a)}×${fa(b + 1)} بدست آید.`,
+        opts: makeOptsInt(a * (b + 1), [a * b, a * (b + 1) + a, a * (b + 1) - b, a * b + 1, a * (b + 1) - a]),
+      };
+    };
+    return [mkNine(), mkDbl(), mkHalf(), mkBreak(), mkNear(), mkNine(), mkBreak(), mkHalf(), mkNine()];
+  },
+};
+
+/* ================= creative multiplication table ================= */
+let TT = { focus: 0, hide: false, revealed: {}, cur: null };
+function trickFor(a, b) {
+  if (a === 1 || b === 1) return '🪄 هر عددی در ۱ ضرب شود، خودش می‌ماند.';
+  if (a === 2 || b === 2) return '🪄 ضرب در ۲ یعنی دو‌برابر؛ همان عدد را با خودش جمع کن.';
+  if (a === 5 || b === 5) return '🪄 ضرب در ۵ نصفِ ضربِ ۱۰ است؛ جواب همیشه به ۰ یا ۵ ختم می‌شود.';
+  if (a === 10 || b === 10) return '🪄 ضرب در ۱۰ فقط یک صفر به آخر عدد اضافه می‌کند.';
+  if (a === 9 || b === 9) return '🖐️ ترفند ۹: انگشتِ ' + fa(a === 9 ? b : a) + ' را از ۱۰ انگشت خم کن؛ تعداد انگشت‌های یک طرف = دهگان، طرفِ دیگر = یکان (جمع دو رقم همیشه ۹ می‌شود).';
+  if (a === b) return '🪄 این یک عددِ مربع است (' + fa(b) + '×' + fa(b) + ')؛ مثل خانه‌های یک مربعِ شطرنجی.';
+  return '🪄 جابه‌جایی: ' + fa(b) + '×' + fa(a) + ' هم همین جواب را دارد، پس لازم نیست هر دو را حفظ کنی!';
+}
+function renderTable() {
+  const ctl = $('#ttControls');
+  let chips = '<span class="lbl">روشن کن:</span><button class="tt-chip' + (TT.focus === 0 ? ' on' : '') + '" data-f="0">همه</button>';
+  for (let n = 1; n <= 10; n++) chips += `<button class="tt-chip${TT.focus === n ? ' on' : ''}" data-f="${n}">${fa(n)}</button>`;
+  chips += `<button class="tt-chip tt-toggle" id="ttHide">${TT.hide ? '👁️ نمایش جواب‌ها' : '🙈 پنهان جواب‌ها'}</button>`;
+  ctl.innerHTML = chips;
+  ctl.querySelectorAll('.tt-chip[data-f]').forEach(c => c.addEventListener('click', () => { TT.focus = +c.dataset.f; sfx.click(); renderTable(); }));
+  $('#ttHide').addEventListener('click', () => { TT.hide = !TT.hide; TT.revealed = {}; sfx.click(); renderTable(); });
+
+  let g = '<span class="tt-h corner">×</span>';
+  for (let b = 1; b <= 10; b++) g += `<span class="tt-h${TT.focus === b ? ' act' : ''}">${fa(b)}</span>`;
+  for (let a = 1; a <= 10; a++) {
+    g += `<span class="tt-h${TT.focus === a ? ' act' : ''}">${fa(a)}</span>`;
+    for (let b = 1; b <= 10; b++) {
+      const prod = a * b, key = a + 'x' + b;
+      let cls = 'tt-cell';
+      if (a === b) cls += ' diag';
+      if (TT.focus && (a === TT.focus || b === TT.focus)) cls += ' hl';
+      else if (TT.focus) cls += ' dim';
+      if (TT.cur === key) cls += ' cur';
+      const hidden = TT.hide && !TT.revealed[key];
+      if (hidden) cls += ' q';
+      g += `<button class="${cls}" data-a="${a}" data-b="${b}" aria-label="${fa(a)} در ${fa(b)}">${hidden ? '؟' : fa(prod)}</button>`;
+    }
+  }
+  $('#ttable').innerHTML = g;
+  $('#ttable').querySelectorAll('.tt-cell').forEach(c => c.addEventListener('click', () => {
+    const a = +c.dataset.a, b = +c.dataset.b, key = a + 'x' + b;
+    if (TT.hide) TT.revealed[key] = true;
+    TT.cur = key; sfx.magic();
+    renderTable();
+    renderSpot(a, b);
+  }));
+  renderStrip();
+  if (!TT.cur) renderSpotDefault();
+}
+function renderSpot(a, b) {
+  const prod = a * b, chain = [];
+  for (let j = 1; j <= b; j++) chain.push(fa(a * j));
+  $('#ttSpot').innerHTML =
+    `<div class="big"><span class="num">${fa(a)} <span class="o">×</span> ${fa(b)} <span class="o">=</span> ${fa(prod)}</span></div>` +
+    `<div class="say">${sayGroups(a, b)} = ${fa(prod)} — شمارش پرشی: ${chain.join(' ، ')}</div>` +
+    `<div class="trick">${trickFor(a, b)}</div>`;
+}
+function renderSpotDefault() {
+  $('#ttSpot').innerHTML = '<div class="say">یک خانه را انتخاب کن تا رازش را ببینی، یا از دکمه‌ها یک جدول را روشن کن. 👆</div>';
+}
+function renderStrip() {
+  if (!TT.focus) { $('#ttStrip').innerHTML = ''; return; }
+  const n = TT.focus; let h = '<div class="tt-strip">';
+  for (let b = 1; b <= 10; b++) {
+    const p = n * b, square = b === n;
+    h += `<div class="s${square ? ' m' : ''}"><div class="f">${fa(n)}×${fa(b)}</div><div class="p num">${fa(p)}</div></div>`;
+  }
+  $('#ttStrip').innerHTML = h + '</div>';
+}
+function openTable() { show('scr-table'); TT = { focus: 0, hide: false, revealed: {}, cur: null }; renderTable(); }
+
+/* ================= leitner review (phase timer + best time) ================= */
+const LT_FACTS = (() => { const f = []; for (let a = 1; a <= 10; a++) for (let b = a; b <= 10; b++) f.push({ a, b, prod: a * b, key: a + 'x' + b }); return f; })();
+const LT_TOTAL = LT_FACTS.length;            // 55
+const LT_MASTER = 4;                          // four boxes; box 4 = memorized
+const LT_INTERVAL = { 1: 3, 2: 6, 3: 12 };    // intervening cards before a fact is due again
+const LT_RECALL_MS = 3000;                    // faster + correct = recall (memory); slower = calculation
+const LT_BOXES = [
+  { lvl: 1, emo: '🌱', name: 'تازه' },
+  { lvl: 2, emo: '🌿', name: 'آشنا' },
+  { lvl: 3, emo: '🌳', name: 'قوی' },
+  { lvl: 4, emo: '🏆', name: 'حفظ شد' },
+];
+// migrate any older stored level into the 1..4 ladder
+const boxOf = k => { const v = S.boxes[k]; if (v === undefined || v <= 0) return 1; return Math.min(v, LT_MASTER); };
+const masteredCount = () => LT_FACTS.filter(f => boxOf(f.key) >= LT_MASTER).length;
+const ltActive = () => LT_FACTS.filter(f => boxOf(f.key) < LT_MASTER);
+const fmtTime = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return fa(Math.floor(s / 60)) + ':' + fa(String(s % 60).padStart(2, '0')); };
+const faSec = ms => fa((Math.max(0, Math.round(ms / 100) / 10).toFixed(1)).replace('.', '٫'));
+let R = null, ltTimer = null;
+function ltStop() { if (ltTimer) { clearInterval(ltTimer); ltTimer = null; } }
+function ltSettle(now) { now = now || performance.now(); if (R.phase === 'calc') R.timeCalc += now - R.phaseAt; else if (R.phase === 'memo') R.timeMemo += now - R.phaseAt; R.phaseAt = now; }
+function ltSetPhase(p) { ltSettle(); R.phase = p; R.phaseAt = performance.now(); }
+function ltClock() { const total = R.timeCalc + R.timeMemo + (R.phase === 'calc' ? performance.now() - R.phaseAt : 0); $('#ltClock').textContent = fmtTime(total); }
+function ltUpdatePhaseUI() {
+  const calc = R.timeCalc, memo = R.timeMemo, tot = calc + memo || 1;
+  $('#ltSegCalc').style.width = (calc / tot * 100) + '%';
+  $('#ltSegMemo').style.width = (memo / tot * 100) + '%';
+  $('#ltValCalc').textContent = fmtTime(calc);
+  $('#ltValMemo').textContent = fmtTime(memo);
+  const pill = $('#ltPhasePill'); if (!pill) return;
+  if (R.phase === 'calc') { pill.textContent = '🧮 فاز محاسبه'; pill.className = 'lt-phase-pill calc'; }
+  else if (R.phase === 'memo') { pill.textContent = '📖 فاز حفظ و مرور'; pill.className = 'lt-phase-pill memo'; }
+  else if (R.phase === 'done') { pill.textContent = '🏆 تمام شد'; pill.className = 'lt-phase-pill memo'; }
+  else { pill.textContent = '⏳ آماده'; pill.className = 'lt-phase-pill idle'; }
+}
+function ltTick() { if (!R || R.phase === 'idle' || R.phase === 'done') return; ltSettle(); ltClock(); ltUpdatePhaseUI(); }
+function startReview() {
+  show('scr-review');
+  R = { due: {}, last: null, current: null, answered: 0, correct: 0, streak: 0, bestStreak: S.ltBest || 0,
+        timeCalc: 0, timeMemo: 0, phaseAt: 0, phase: 'idle', qShown: 0, locked: false,
+        bestTime: S.ltBestTime || 0, runTime: 0, newRecord: false };
+  ltStop(); ltTimer = setInterval(ltTick, 200);
+  renderReview();
+}
+function ltPick() {
+  for (const f of LT_FACTS) if (R.due[f.key] > 0) R.due[f.key]--;
+  const active = ltActive();
+  if (!active.length) return null;
+  let avail = active.filter(f => (R.due[f.key] || 0) <= 0 && f.key !== R.last);
+  if (!avail.length) {
+    let pool = active.filter(f => f.key !== R.last);
+    if (!pool.length) pool = active.slice();
+    const mind = Math.min(...pool.map(f => R.due[f.key] || 0));
+    avail = pool.filter(f => (R.due[f.key] || 0) === mind);
+  }
+  const minBox = Math.min(...avail.map(f => boxOf(f.key)));
+  const urgent = avail.filter(f => boxOf(f.key) === minBox);
+  return urgent[rnd(0, urgent.length - 1)];
+}
+function ltOpts(prod, a, b) {
+  const ds = [prod + a, prod - a, prod + b, prod - b, prod + 10, prod + 1, a + b];
+  const set = [prod];
+  for (const d of ds) { if (!set.includes(d) && d >= 0) set.push(d); if (set.length === 4) break; }
+  let guard = 0;
+  while (set.length < 4 && guard++ < 60) { const d = prod + rnd(1, 6) * (rnd(0, 1) ? 1 : -1); if (d >= 0 && !set.includes(d)) set.push(d); }
+  return shuffle(set).map(v => ({ v, label: fa(v) }));
+}
+function ltStats() {
+  const m = masteredCount();
+  $('#ltMastered').textContent = fa(m);
+  $('#ltFill').style.width = (m / LT_TOTAL * 100) + '%';
+  $('#revBadge').textContent = fa(m) + '/' + fa(LT_TOTAL);
+  $('#ltBest').textContent = R && R.bestTime ? fmtTime(R.bestTime) : '–';
+}
+function renderLadder(curLvl) {
+  const counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  LT_FACTS.forEach(f => counts[boxOf(f.key)]++);
+  $('#ltBoxes').innerHTML = LT_BOXES.map(b =>
+    `<div class="lt-box lv${b.lvl}${curLvl === b.lvl ? ' cur' : ''}"><div class="bemo">${b.emo}</div><div class="bname">${b.name}</div><div class="bc num">${fa(counts[b.lvl])}</div><div class="bbar"><i style="width:${Math.round(counts[b.lvl] / LT_TOTAL * 100)}%"></i></div></div>`
+  ).join('');
+}
+function renderReview() {
+  ltStats();
+  const active = ltActive();
+  if (!active.length) { renderDone(); return; }
+  if (!R.current) R.current = ltPick() || active[0];
+  const f = R.current, box = boxOf(f.key);
+  renderLadder(box);
+  const opts = f.opts || (f.opts = ltOpts(f.prod, f.a, f.b));
+  const [showA, showB] = rnd(0, 1) ? [f.a, f.b] : [f.b, f.a];
+  const stage = $('#ltStage');
+  stage.innerHTML =
+    `<div class="lt-status"><span class="st">🔥 پشت‌سرهم <span class="box-tag num">${fa(R.streak)}</span></span><span class="st">🏅 رکورد <span class="num">${fa(R.bestStreak)}</span></span><span class="st">📦 جعبهٔ ${fa(box)} <span class="bmini">${LT_BOXES[box - 1].emo}</span></span></div>` +
+    `<div class="lt-card"><div class="lt-card-top"><span class="lt-robot">🤖</span><span class="lt-rtag" id="ltRTag">با حافظه جواب بده!</span></div><div class="q"><span class="num">${fa(showA)} <span class="o">×</span> ${fa(showB)} <span class="o">=</span> <span class="qmark">؟</span></span></div><div class="lt-answer" id="ltAnswer"></div></div>` +
+    optsHTML(opts) +
+    `<div class="lt-feedback" id="ltFeedback"></div>`;
+  R.locked = false;
+  R.qShown = performance.now();
+  ltSetPhase('calc'); ltClock(); ltUpdatePhaseUI();
+  const btns = [...stage.querySelectorAll('.opt')];
+  btns.forEach(btn => btn.addEventListener('click', () => {
+    if (R.locked) return;
+    R.locked = true;
+    const rt = performance.now() - R.qShown;
+    ltSettle();
+    const correct = opts[+btn.dataset.i].v === f.prod;
+    const fast = correct && rt <= LT_RECALL_MS;
+    if (fast) { R.timeCalc -= rt; R.timeMemo += rt; }   // a fast, correct answer was recall, not calculation
+    ltSetPhase('memo');
+    const fb = $('#ltFeedback');
+    const tag = $('#ltRTag'); if (tag) tag.textContent = fast ? '⚡ بازیابی سریع از حافظه' : (correct ? '🧮 محاسبه شد' : '📖 یاد بگیریم');
+    const ans = $('#ltAnswer'); if (ans) ans.innerHTML = `<span class="num">${fa(showA)} × ${fa(showB)} = ${fa(f.prod)}</span> <span class="rtchip ${fast ? 'fast' : 'slow'}">${faSec(rt)}</span>`;
+    if (correct) {
+      btn.classList.add('good'); btns.forEach(x => x.disabled = true);
+      sfx.good(); R.streak++; R.correct++; R.answered++;
+      if (R.streak > R.bestStreak) { R.bestStreak = R.streak; S.ltBest = R.bestStreak; }
+      const nb = Math.min(box + 1, LT_MASTER); S.boxes[f.key] = nb; save();
+      if (nb < LT_MASTER) R.due[f.key] = LT_INTERVAL[nb] || 3;
+      fb.style.color = 'var(--teal-d)';
+      fb.innerHTML = `✅ آفرین! رفت جعبهٔ ${nb === LT_MASTER ? 'حفظ شد 🏆' : fa(nb) + ' ' + LT_BOXES[nb - 1].emo}`;
+      R.last = f.key; R.current = null; ltStats(); renderLadder(nb); ltUpdatePhaseUI();
+      setTimeout(renderReview, 900);
+    } else {
+      btn.classList.add('bad'); btns.forEach(x => { x.disabled = true; if (opts[+x.dataset.i].v === f.prod) x.classList.add('good'); });
+      sfx.bad(); R.streak = 0; R.answered++;
+      S.boxes[f.key] = 1; R.due[f.key] = LT_INTERVAL[1]; save();
+      fb.style.color = 'var(--coral)';
+      fb.innerHTML = `💡 جواب درست <b>${fa(f.prod)}</b> بود. چند سؤالِ دیگرِ بعد دوباره می‌آید تا حفظ کنی!`;
+      const hint = document.createElement('div'); hint.className = 'lt-hint'; hint.innerHTML = trickFor(f.a, f.b);
+      stage.appendChild(hint);
+      R.last = f.key; R.current = null; ltStats(); renderLadder(1); ltUpdatePhaseUI();
+      setTimeout(renderReview, 2300);
+    }
+  }));
+}
+function renderDone() {
+  ltStop();
+  R.runTime = R.timeCalc + R.timeMemo;
+  R.newRecord = !R.bestTime || R.runTime < R.bestTime;
+  if (R.newRecord) { S.ltBestTime = Math.round(R.runTime); R.bestTime = S.ltBestTime; }
+  save(); ltStats(); renderLadder(0);
+  const stage = $('#ltStage');
+  const calc = R.timeCalc, memo = R.timeMemo;
+  const recLine = R.newRecord
+    ? `<div class="rec newrec">🏅 رکورد تازه! این دور ${fmtTime(R.runTime)} — سریع‌تر از ${R.bestTime > R.runTime ? fmtTime(R.bestTime) : 'قبل'}</div>`
+    : `<div class="rec">⏱️ زمان این دور: ${fmtTime(R.runTime)} · بهترین: ${fmtTime(R.bestTime)}</div>`;
+  const memoPct = Math.round(memo / (calc + memo || 1) * 100);
+  stage.innerHTML =
+    `<div class="lt-done"><div class="big">🏆</div><h3>همهٔ ${fa(LT_TOTAL)} ضرب را حفظ شدی!</h3>` +
+    `<p>از زمان کل این دور، <b>${fa(memoPct)}٪</b> آن صرفِ حفظ و مرور شد و فقط <b>${fmtTime(calc)}</b> صرف محاسبه.</p>` +
+    recLine +
+    `<p style="font-size:.82rem;color:var(--soft)">برای اطمینان از ماندگاری، یک بار دیگر مرور کن و سعی کن زمانت را کمتر کنی!</p>` +
+    `<div class="map-foot"><button class="btn amber" id="ltAgain">🔁 مرور دوباره (سریع‌تر!)</button><button class="btn ghost" id="ltAgainReset">🧹 از صفر</button></div></div>`;
+  $('#ltAgain').addEventListener('click', () => { sfx.click(); startReview(); });
+  $('#ltAgainReset').addEventListener('click', () => { if (!confirm('جعبه‌ها و رکوردها پاک شوند و از اول شروع کنی؟')) return; S.boxes = {}; S.ltBest = 0; S.ltBestTime = 0; save(); sfx.click(); startReview(); });
+  R.phase = 'done'; ltUpdatePhaseUI();
+  confetti(240); sfx.win();
+}
+
+/* ================= certificate ================= */
+function openCert() {
+  $('#certName').textContent = S.name;
+  $('#nameInput').value = S.name === 'ساره سادات' ? '' : S.name;
+  $('#certStars').innerHTML = `⭐ ${fa(totalStars())} ستاره از ${fa(21)} ⭐`;
+  try { $('#certDate').textContent = new Intl.DateTimeFormat('fa-IR', { dateStyle: 'long' }).format(new Date()); }
+  catch { $('#certDate').textContent = ''; }
+  show('scr-cert'); confetti(100);
+}
+$('#nameSave').addEventListener('click', () => {
+  const v = $('#nameInput').value.trim();
+  S.name = v || 'ساره سادات'; save();
+  $('#certName').textContent = S.name; sfx.good();
+});
+$('#printBtn').addEventListener('click', () => window.print());
+$('#certBack').addEventListener('click', () => { sfx.click(); show('scr-map'); renderMap(); });
+
+/* ================= top bar & init ================= */
+$('#openTable').addEventListener('click', () => { sfx.click(); openTable(); });
+$('#openReview').addEventListener('click', () => { sfx.click(); startReview(); });
+$('#ttBack').addEventListener('click', () => { sfx.click(); show('scr-map'); renderMap(); });
+$('#ltBack').addEventListener('click', () => { ltStop(); if (R) { ltSettle(); S.ltBest = R.bestStreak; save(); } sfx.click(); show('scr-map'); renderMap(); });
+$('#ltReset').addEventListener('click', () => {
+  if (!confirm('پیشرفت مرور لایتنر (جعبه‌ها، رکورد پشت‌سرهم و رکورد زمان) پاک شود و از اول شروع کنی؟')) return;
+  S.boxes = {}; S.ltBest = 0; S.ltBestTime = 0; save(); sfx.click(); startReview();
+});
+function soundIcon() { $('#soundBtn').textContent = S.muted ? '🔇' : '🔊'; $('#soundBtn').setAttribute('aria-pressed', String(!S.muted)); }
+$('#soundBtn').addEventListener('click', () => { S.muted = !S.muted; save(); soundIcon(); if (!S.muted) sfx.good(); });
+$('#homeBtn').addEventListener('click', () => { ltStop(); sfx.click(); $('#overlay').classList.remove('on'); show('scr-map'); renderMap(); });
+$('#resetBtn').addEventListener('click', () => {
+  if (!confirm('همهٔ ستاره‌ها، گوهرها و پیشرفت مرور پاک می‌شوند و از اول شروع می‌کنی. مطمئنی؟')) return;
+  ltStop();
+  S = { stars: {}, boxes: {}, lesson: false, examBest: 0, name: S.name, muted: S.muted, ltBest: 0, ltBestTime: 0 };
+  save(); $('#overlay').classList.remove('on'); show('scr-map'); renderMap(); sfx.click();
+});
+soundIcon();
+renderMap();
+ltStats();
+</script>
+</body>
+</html>

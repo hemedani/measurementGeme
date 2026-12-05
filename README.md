@@ -1,10 +1,11 @@
 # شهر اندازه‌گیری — Measurement City
 
-Self-contained measurement & decimal games for a third-grade class, plus a landing page and a
-zero-dependency Node server to host them on a VPS.
+Self-contained measurement, decimal & multiplication games for a third-grade class, plus a landing
+page and a zero-dependency Node server to host them on a VPS.
 
 | Folder      | Game                             | Notes                                                  |
 | ----------- | -------------------------------- | ------------------------------------------------------ |
+| `multiply/` | سرزمین ضرب (Multiplication Land) | Story-driven multiplication intro: interactive lesson + 6 stations (equal groups, arrays & commutative, skip counting, easy tables 0/1/2/5/10, hard tables 3–9, a "magic toolbox" of advanced tricks: 9s finger, double-twice, half-of-10, break-apart/distributive, nearby facts) + a full interactive 1–10 times-table (focus-a-table, hide-and-reveal, per-cell trick spotlight, pattern secrets) + a Leitner spaced-repetition review (4-box ladder, progress bar, and a phase timer that splits time into calculation vs memorization and records a best completion-time to beat on each repeat) that re-tests missed facts until all 55 are mastered + final exam + printable certificate. Fully offline. |
 | `decimals/` | سرزمین اعشار (Decimal Land)       | Story-driven decimal intro: interactive lesson + 6 mini-games (tenths, number line, place value, ruler, comparison, addition) + final exam + printable certificate. Fully offline. |
 | `deepseek/` | ترازو، اندازه‌گیری و مقیاس‌ها       | 6 stations, 30 levels, sound, badges, printable certificate. Fully offline. |
 | `qwen/`     | شهر اندازه‌گیری                   | 6 stations incl. a unit-conversion factory and final exam. |
